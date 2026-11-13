@@ -793,6 +793,18 @@ class TrueBackwardSkippingTrainer(Trainer):
                     f"after forced single-GPU execution."
                 )
 
+    # ----------------------------------------------------- round 20
+    def _get_train_sampler(self, *args, **kwargs):
+        """A policy may supply the training sampler (round 20: SwDPP draws each epoch's subset).
+
+        Every other policy has no make_train_sampler and keeps the Trainer's own sampler, so its
+        batches are unchanged. *args and **kwargs pass on whatever this transformers version gives.
+        """
+        maker = getattr(getattr(self, "skip_policy", None), "make_train_sampler", None)
+        if callable(maker):
+            return maker(*args, **kwargs)
+        return super()._get_train_sampler(*args, **kwargs)
+
     # ----------------------------------------------------- core training
     def evaluate(
         self,

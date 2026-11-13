@@ -89,6 +89,7 @@ from lerna.utils.compared_methods import (
     RankedSubsetPolicy,
     SelectiveBackpropPolicy,
 )
+from lerna.utils.swdpp import SwDPPPolicy, swdpp_horizon, swdpp_subset_size
 
 try:
     from lerna.utils.model_loader import load_model_and_tokenizer, load_tokenizer
@@ -207,7 +208,10 @@ ARMS = ["gate_s1_p1", "gate_s1_p4", "control_uniform_p1", "control_uniform_p4",
         "sb_b060", "sb_b083", "kakurenbo", "ies", "dropbp_p050", "dropbp_p0875",
         # Round 18 addition (9 Nov 2026): the plain run at 35% of the steps, the same compute
         # as LERNA v2 at 35%, for the causal LLMs.
-        "plain_035"]
+        "plain_035",
+        # Round 20 additions (13 Nov 2026): ordinary training on a fixed smaller batch for all T
+        # steps, and SwDPP (IEEE SPL 2024) in its published form, both at about 35% of the compute.
+        "smallbatch_b035", "swdpp_r065"]
 
 # Round 14: LERNA v2 arms -> (compute budget as a fraction of full fine-tuning,
 # use the stored residual scores, use the learning-rate factor). The random-keep
@@ -261,16 +265,25 @@ GATE_ARMS = {
 }
 # Plain fractions: round(fraction * T) ordinary steps with their own LR schedule.
 PLAIN_FRACTIONS = {"plain_030": 0.30, "plain_050": 0.50, "plain_070": 0.70, "plain_035": 0.35}
+# Round 20: ordinary training for all T steps on a fixed smaller batch, per task. The batch size is the
+# one whose predicted compute (padded tokens, forward 1, backward 2) is closest to 35% of full
+# fine-tuning's, from the random-keep logs of rounds 15 (QNLI, SST-2) and 16 (MRPC, RTE): 0.347, 0.341,
+# 0.350 and 0.351. run_execution refuses any other batch size for the arm.
+SMALLBATCH_ARMS = {"smallbatch_b035": {"qnli": 13, "sst-2": 13, "mrpc": 12, "rte": 13}}
+# Round 20: SwDPP (lerna/utils/swdpp.py) in its published form, arm -> pruning rate r. Each epoch trains
+# on floor((1 - r) N) drawn examples in full batches, so the run has fewer steps (swdpp_horizon).
+SWDPP_ARMS = {"swdpp_r065": 0.65}
 # Plain arms: no skip gate; every scheduled batch is an ordinary training step
 # (InfoBatch drops examples inside a batch but never skips a step).
 PLAIN_ARMS = (("full_finetune", "reduced_steps", "equal_compute") + tuple(PLAIN_FRACTIONS) + ("infobatch",)
-              + tuple(LERNA2_ARMS) + COMPARED_ARMS)
+              + tuple(LERNA2_ARMS) + COMPARED_ARMS + tuple(SMALLBATCH_ARMS) + tuple(SWDPP_ARMS))
 # Arms whose policy keeps per-example scores: the training data carries lerna_uid.
 STORED_SCORE_ARMS = (("stale_s1_p4", "infobatch") + tuple(LERNA2_ARMS) + tuple(RANKED_ARMS)
-                     + tuple(FRESH_IS_ARMS) + ("kakurenbo", "ies"))
+                     + tuple(FRESH_IS_ARMS) + ("kakurenbo", "ies") + tuple(SWDPP_ARMS))
 # Arms that drop examples inside a batch before its forward pass (no step is skipped).
 # Round 16: DropBP keeps every example but uses the same hook to set its dropped blocks.
-EXAMPLE_SELECTION_ARMS = ("infobatch",) + tuple(LERNA2_ARMS) + COMPARED_ARMS
+# Round 20: SwDPP keeps every example of its batches and uses the hook to weight them.
+EXAMPLE_SELECTION_ARMS = ("infobatch",) + tuple(LERNA2_ARMS) + COMPARED_ARMS + tuple(SWDPP_ARMS)
 DEVICES = ("cpu", "cuda")
 
 
@@ -1182,6 +1195,18 @@ def run_execution(cfg: ExperimentConfig) -> dict:
       scheduler = T (scheduler advances on every batch)
     """
     # --- Validate config before any execution ---
+    # Round 20: the small-batch arm trains only with its task's fixed batch size.
+    if cfg.arm in SMALLBATCH_ARMS:
+        _want_bs = SMALLBATCH_ARMS[cfg.arm].get(cfg.task)
+        if _want_bs is None or cfg.train_batch_size != _want_bs:
+            return {
+                "status": "FAILED",
+                "reason": (f"{cfg.arm} trains with batch {_want_bs} on {cfg.task}, "
+                           f"got train_batch_size={cfg.train_batch_size}"),
+                "config": cfg.to_dict(),
+                "failure_stage": "train_batch_size",
+                "provenance": _provenance(dry_run=cfg.dry_run, seed=cfg.policy_seed, seed_source="cfg.policy_seed"),
+            }
     # Determine effective total steps: full_finetune uses all, reduced_steps
     # uses reduced total, gate/control arms use total_steps with skip gate.
     if cfg.arm == "full_finetune":
@@ -1196,7 +1221,13 @@ def run_execution(cfg: ExperimentConfig) -> dict:
         effective_total = cfg.equal_compute_steps
         skip_policy_obj = None  # AlwaysFalsePolicy default
         use_gate = False
+    elif cfg.arm in SMALLBATCH_ARMS:
+        # Round 20: ordinary training, all T steps, on the arm's smaller batch.
+        effective_total = cfg.total_steps
+        skip_policy_obj = None  # AlwaysFalsePolicy default
+        use_gate = False
     elif cfg.arm in PLAIN_FRACTIONS or cfg.arm in EXAMPLE_SELECTION_ARMS:
+        # Round 20: SwDPP's horizon is set below, once the training data's size is known.
         effective_total = cfg.arm_horizon()
         skip_policy_obj = None  # set below for infobatch and the LERNA v2 arms
         use_gate = False
@@ -1314,6 +1345,20 @@ def run_execution(cfg: ExperimentConfig) -> dict:
 
     if isinstance(train_dataset, list):
         train_dataset = _TinyDataset(train_dataset)
+
+    # Round 20: SwDPP trains as many epochs as full fine-tuning, each of ceil(M / n) steps.
+    if cfg.arm in SWDPP_ARMS:
+        try:
+            effective_total = swdpp_horizon(cfg.total_steps, len(train_dataset), int(cfg.train_batch_size),
+                                            SWDPP_ARMS[cfg.arm])
+        except Exception as e:
+            return {
+                "status": "FAILED",
+                "reason": f"SwDPP horizon failed: {type(e).__name__}: {e}",
+                "config": cfg.to_dict(),
+                "failure_stage": "swdpp_horizon",
+                "provenance": _provenance(dry_run=cfg.dry_run, seed=cfg.policy_seed, seed_source=seed_source),
+            }
 
     # TrainingArguments: CPU unless cfg.device == 'cuda'; no eval, no saving, no logging.
     # Values come from config so provenance matches execution.
@@ -1478,6 +1523,16 @@ def run_execution(cfg: ExperimentConfig) -> dict:
                 model=model,
                 drop_rate=DROPBP_ARMS[cfg.arm],
                 total_steps=effective_total,
+                policy_seed=cfg.policy_seed,
+            )
+        # Round 20: SwDPP in its published form (it supplies the Trainer's sampler).
+        elif cfg.arm in SWDPP_ARMS:
+            policy = SwDPPPolicy(
+                total_steps=effective_total,
+                num_examples=n_train_examples,
+                batch_size=int(cfg.train_batch_size),
+                prune_ratio=SWDPP_ARMS[cfg.arm],
+                full_total_steps=cfg.total_steps,
                 policy_seed=cfg.policy_seed,
             )
         elif use_gate:
@@ -1727,6 +1782,23 @@ def run_execution(cfg: ExperimentConfig) -> dict:
                     errors.append(f"{cfg.arm} spent {_rf} of the scheduled units, budget {policy.budget}")
             if cfg.arm in DROPBP_ARMS and len(policy.drop_counts) != effective_total:
                 errors.append(f"DropBP recorded {len(policy.drop_counts)} steps, expected {effective_total}")
+        if cfg.arm in SWDPP_ARMS:
+            # Round 20: every step trained the next slice of its epoch's draw, each full epoch trained
+            # all M drawn examples once, and the batch log holds every trained example.
+            if int(policy.steps_seen) != effective_total:
+                errors.append(f"SwDPP trained {policy.steps_seen} batches, expected {effective_total}")
+            _k = int(policy.batches_per_epoch)
+            _full, _rest = divmod(effective_total, _k)
+            if int(policy.epochs_drawn) != _full + (1 if _rest else 0):
+                errors.append(f"SwDPP drew {policy.epochs_drawn} epochs for {effective_total} steps of {_k} per epoch")
+            for _e in policy.epoch_stats[:_full]:
+                if int(_e["trained"]) != int(policy.subset_size):
+                    errors.append(f"SwDPP epoch {_e['epoch']} trained {_e['trained']} of {policy.subset_size} drawn")
+            _logged = sum(int(r[3] or 0) for r in (getattr(trainer, "lerna_batch_log", None) or []))
+            if _logged != int(policy.examples_trained):
+                errors.append(f"SwDPP trained {policy.examples_trained} examples, the batch log has {_logged}")
+            if policy.subset_size != swdpp_subset_size(n_train_examples, SWDPP_ARMS[cfg.arm]):
+                errors.append(f"SwDPP drew {policy.subset_size} examples per epoch")
     elif dropped != 0:
         errors.append(f"examples_dropped={dropped} for arm {cfg.arm!r}, expected 0")
     # Backwards must equal effective_total - realized exactly.
@@ -2323,6 +2395,16 @@ COMPARED_NOTES = {
 }
 
 
+ROUND20_NOTES = {
+    "smallbatch_b035": "; ordinary training for all T steps on a fixed smaller batch (13 examples on QNLI, SST-2 "
+                       "and RTE, 12 on MRPC), about 35% of full fine-tuning's compute",
+    "swdpp_r065": "; SwDPP (IEEE SPL 2024), published form: each epoch trains, in full batches, on floor(0.35 N) "
+                  "examples drawn with probability P = 1 - (1 - w / sum w)^M from their last losses, each weighted "
+                  "1 / P; its horizon, round(T x ceil(M / n) / ceil(N / n)) steps (about 35% of T), is set when "
+                  "the data is loaded, with its own learning-rate schedule",
+}
+
+
 def _dry_run_reference_arm(cfg: ExperimentConfig) -> dict:
     """Dry-run for full_finetune and reduced_steps arms (no skip gate)."""
     return {
@@ -2331,7 +2413,8 @@ def _dry_run_reference_arm(cfg: ExperimentConfig) -> dict:
         "config_hash": _config_hash(cfg.to_dict()),
         "result": {
             "arm": cfg.arm,
-            "total_steps": cfg.arm_horizon(),
+            # round 20: SwDPP's horizon follows from the training data's size, known only at execution
+            "total_steps": (None if cfg.arm in SWDPP_ARMS else cfg.arm_horizon()),
             "skip_gate": None,
             "note": (f"{cfg.arm} arm does not use a skip gate"
                      + ("; it drops low-loss examples inside batches (InfoBatch)"
@@ -2342,7 +2425,8 @@ def _dry_run_reference_arm(cfg: ExperimentConfig) -> dict:
                      + ("; it keeps the highest-scored examples of each batch, unweighted, under an "
                         "exact compute budget (hard top-k: dynamic EL2N pruning)"
                         if cfg.arm in LERNA2_TOPK_ARMS else "")
-                     + (COMPARED_NOTES.get(cfg.arm, ""))),
+                     + (COMPARED_NOTES.get(cfg.arm, ""))
+                     + (ROUND20_NOTES.get(cfg.arm, ""))),
         },
         "provenance": _provenance(execution_mode="plan_only"),
     }
@@ -2467,7 +2551,20 @@ def _recipe_overrides(args) -> dict:
     if getattr(args, "learning_rate", None) is not None:
         # round 17: the second model's learning rate, set by its pilot's rule
         out["learning_rate"] = args.learning_rate
+    if getattr(args, "train_batch_size", None) is not None:
+        # round 20: only the small-batch arm takes another batch size (_batch_size_option_problem)
+        out["train_batch_size"] = args.train_batch_size
     return out
+
+
+def _batch_size_option_problem(args) -> Optional[str]:
+    """Round 20: --train-batch-size is for the small-batch arm only, and that arm needs it."""
+    bs = getattr(args, "train_batch_size", None)
+    if args.arm in SMALLBATCH_ARMS and bs is None:
+        return f"{args.arm} needs --train-batch-size (its task's fixed batch: {SMALLBATCH_ARMS[args.arm]})"
+    if args.arm not in SMALLBATCH_ARMS and bs is not None:
+        return f"--train-batch-size is only for {sorted(SMALLBATCH_ARMS)}; {args.arm} trains with batch 32"
+    return None
 
 
 BATCH_LOG_COLUMNS = ["decision_index", "real_tokens", "padded_tokens", "batch_size", "skipped", "forward_loss",
@@ -2661,6 +2758,9 @@ def main() -> int:
     parser.add_argument("--learning-rate", type=float, default=None,
                         help="peak learning rate (default 2e-5, the archived recipe; round 17's second model "
                              "takes the one its pilot's rule chose)")
+    parser.add_argument("--train-batch-size", type=int, default=None,
+                        help="round 20: the small-batch arm's batch size, required for that arm and refused for "
+                             "every other (which train with batch 32)")
     parser.add_argument("--lr-schedule-shape", default=None,
                         choices=["constant_with_warmup", "constant", "linear", "cosine"])
     parser.add_argument("--lr-warmup-steps", type=int, default=None)
@@ -2702,6 +2802,17 @@ def main() -> int:
         result = test_cpu_score_paths()
         print(json.dumps(result, indent=2))
         return 0 if result["all_passed"] else 1
+
+    _bs_problem = _batch_size_option_problem(args)
+    if _bs_problem is not None:
+        manifest = {
+            "status": "REJECTED",
+            "reason": f"config validation failed: {_bs_problem}",
+            "config": {"task": args.task, "arm": args.arm, "train_batch_size": args.train_batch_size},
+            "provenance": _provenance(dry_run=bool(args.dry_run), execution_mode="plan_only" if args.dry_run else None),
+        }
+        print(json.dumps(manifest, indent=2, default=str))
+        return 1
 
     if args.dry_run:
         raw_cfg = {
