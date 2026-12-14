@@ -1,17 +1,16 @@
 """
 LERNA: Learning Efficiency Ratio Navigation & Adaptation
 
-Energy-efficient LLM fine-tuning via causal learning diagnostics
-and adaptive gradient bypassing.
+Skipping backward passes in transformer fine-tuning under a fixed
+compute budget.
 
 Version: 3.0
-Authors: LERNA Research Team, Harbin Institute of Technology
+Author: Sheheryar Sadaqat, Harbin Institute of Technology, Shenzhen
 License: MIT
 """
 
 __version__ = "3.0.0"
-__author__ = "LERNA Research Team"
-__email__ = "research@lerna.ai"
+__author__ = "Sheheryar Sadaqat"
 __license__ = "MIT"
 
 # Core exports

@@ -53,14 +53,46 @@ In a pre-registered follow-up on the same setting (216 runs, fp32), the gate sco
 
 The gate's score picks batches better than chance, but the forward passes it spends on skipped batches cost compute. Plain training with fewer steps reaches the same accuracy for less time, and plain training at the same compute does better. Within this setup, skipping whole backward passes is a weaker use of compute than spending the same compute on plain training.
 
+## Repository layout
+
+```
+lerna/               the Python package
+  trainers/          the skipping Trainer and the skip policies
+  utils/             forward-pass gate, budget selection, compared methods, run provenance, model loading
+  callbacks/         Trainer callbacks: efficiency and power telemetry, LER feed, simple baselines, logging
+scripts/             run launchers, result checks and statistics for every study
+  diagnostics/       AMP and diagnostic-overhead harnesses
+tests/               unit and integration tests
+configs/             experiment, LoRA and W&B configuration
+requirements/        requirement files
+experiments/         PREREG_V4.md, the v4 pre-registration
+docs/                design notes, decisions and the v4 supervisor sign-off
+  preregistration/   pre-registrations v1 to v3 and the deviations log
+  project_notes/     roadmaps, plans and working notes from the project
+figures/phase1_1/    figures from the Phase 1.1 study
+```
+
 ## Code
 
 - `lerna/trainers/true_skip_trainer.py`: Hugging Face `Trainer` subclass that skips the backward pass, the optimizer step and, by policy, the scheduler step, with mixed-precision support and per-operation instrumentation.
 - `lerna/trainers/policies.py`: skip controllers (exact random, gradient-norm, phase-stratified, guarded stochastic and LER-based policies).
+- `lerna/utils/forward_gate.py`: the forward-pass gate tested in the later studies.
+- `lerna/utils/budget_selection.py`, `stale_selection.py`, `compared_methods.py` and `swdpp.py`: the methods of the final comparison (Rounds 12 to 20).
+- `lerna/utils/run_provenance.py`: run identity and provenance records.
 - `scripts/`: run launchers, result aggregation and the statistics (bootstrap intervals, equivalence and significance tests).
-- `tests/`: unit tests for the trainer, run identity and provenance, and result validation.
+- `tests/`: tests for the trainer, the policies and the gate, run identity and provenance, and result validation.
 
-The forward-pass gate (`lerna/utils/forward_gate.py`) and the runners for the later studies are on the `thesis-round20` branch.
+## Studies and their scripts
+
+| Study | Launcher | Plan and records |
+|---|---|---|
+| Phase 1.1 baselines (ModernBERT-base, GLUE) | `scripts/run_baseline_glue.py` | tag `phase1.1-pilot-frozen` |
+| Phase 1.2 baselines (Ettin-150M) | `scripts/run_phase1_2_ettin.py`, `scripts/run_phase1_2_simple_baselines.py`; statistics in `scripts/phase1_2_*.py` | tag `prereg-v1` |
+| Phase 1.3 matched-budget controller matrix | `scripts/run_ablation_study.py` | `docs/preregistration/` |
+| Forward-pass gate (v4): Stage 0 oracle probe, Stage 2 QNLI confirmatory run, SST-2 replication | `scripts/stage0_oracle_probe.py`, `scripts/stage2_confirmatory.py`, `scripts/stage2_sst2_replication.py` | `experiments/PREREG_V4.md`; tags `v4-prereg-r3` and `v4-results-final` |
+| Rounds 12 to 20: compared methods, UltraBERT, causal LMs, small batch, SwDPP | `scripts/run_controller_ablation.py` | run archives in tags `thesis-records-2026-11-12` and `thesis-records-2026-11-13` |
+
+Each launcher's docstring gives its exact command line. The pre-registered runners check that the checkout matches their pre-registration tag before they start. [`docs/preregistration/README.md`](docs/preregistration/README.md) lists the pre-registered plans, the deviations log and what each git tag marks.
 
 ## Install
 
@@ -73,9 +105,20 @@ pip install -e .
 
 Python 3.10 or newer.
 
+## Tests
+
+```bash
+pip install -e ".[dev]"
+pytest tests
+```
+
 ## Note on earlier versions
 
 An earlier version of this README listed results that the experiments above do not support, including 35 to 40% energy savings and models up to 70B parameters. It was replaced in November 2026. The old text is still in the git history.
+
+## License
+
+MIT. See [`LICENSE`](LICENSE).
 
 ## Contact
 

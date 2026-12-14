@@ -84,3 +84,7 @@ environment.yaml
 .Trashes
 ehthumbs.db
 Thumbs.db
+
+# Final thesis results are tracked on purpose
+!results/*.json
+!results/*.csv
