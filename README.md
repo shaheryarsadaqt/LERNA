@@ -1,5 +1,7 @@
 # LERNA: Learning Efficiency Ratio Navigation and Adaptation
 
+[![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-3776AB?logo=python&logoColor=white)](setup.py) [![PyTorch](https://img.shields.io/badge/PyTorch-2.x-EE4C2C?logo=pytorch&logoColor=white)](https://pytorch.org) [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE) [![Pre-registered](https://img.shields.io/badge/studies-pre--registered-6a4ce2)](docs/preregistration/README.md)
+
 Master's thesis research at Harbin Institute of Technology, Shenzhen, on whether a transformer fine-tuning run can skip a set share of its mini-batch backward passes and keep its validation accuracy.
 
 > **Status:** research prototype. A journal manuscript is in preparation. All numbers below are validation accuracy on GLUE tasks with one 150M-parameter encoder.
@@ -7,6 +9,16 @@ Master's thesis research at Harbin Institute of Technology, Shenzhen, on whether
 ## What LERNA does
 
 Every scheduled batch gets a forward pass. After it, a controller decides whether the batch also gets a backward pass:
+
+```mermaid
+flowchart LR
+    B["Mini-batch"] --> F["Forward pass<br/>(every batch)"]
+    F --> C{"Controller<br/>skip budget, phase quotas,<br/>batch score"}
+    C -- keep --> K["Backward pass<br/>+ AdamW step"]
+    C -- skip --> S["No backward pass,<br/>no optimizer step"]
+    K --> L["LR scheduler step"]
+    S -. "depends on the policy" .-> L
+```
 
 | Operation | Kept batch | Skipped batch |
 |---|:---:|:---:|
@@ -38,7 +50,14 @@ Validation accuracy in percent, mean ± standard deviation over *n* runs.
 
 The gate skipped 34.5% of backward passes on MRPC and 30.0% on QNLI. On MRPC it scored 0.61 points above random skipping and 0.07 below full fine-tuning; on QNLI it was 0.04 below random skipping. These are descriptive results: the arms have unequal run counts, and on MRPC the standard deviations are larger than any difference between arms.
 
-### 60% of the backward passes skipped (QNLI, 24 seeds)
+### 60% of the backward passes skipped (QNLI, 24 seeds, fp32)
+
+<p align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="figures/readme/qnli_accuracy_vs_time_dark.svg">
+  <img alt="QNLI validation accuracy against training time: plain training with fewer steps forms a curve from 91.5% at 7 minutes to 93.1% at 28 minutes; the LERNA gate (92.65%) and random skipping (92.51%) sit below that curve at about 17 minutes" src="figures/readme/qnli_accuracy_vs_time_light.svg" width="760">
+</picture>
+</p>
 
 | Arm | Accuracy (%) | Backward passes | Forward passes | Elapsed time |
 |---|---:|---:|---:|---:|
@@ -47,7 +66,34 @@ The gate skipped 34.5% of backward passes on MRPC and 30.0% on QNLI. On MRPC it 
 | Random skipping | 92.51 | 2,619 | 6,548 | 1,036 s |
 | Plain training, fewer steps | 92.64 | 2,619 | 2,619 | 682 s |
 
-In a pre-registered follow-up on the same setting (216 runs, fp32), the gate scored 0.14 points above random skipping (95% CI +0.02 to +0.26). Against plain training that used the same measured compute, it scored 0.32 points lower (95% CI −0.45 to −0.19).
+In the pre-registered Step 5 study on the same setting (216 runs: 9 arms × 24 seeds, fp32; [`results/step5_main_check_report.json`](results/step5_main_check_report.json)), the gate scored 0.14 points above random skipping (95% CI +0.02 to +0.26). Against plain training that used the same measured compute, it scored 0.32 points lower (95% CI −0.45 to −0.19).
+
+<p align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="figures/readme/paired_differences_dark.svg">
+  <img alt="Paired differences with 95% confidence intervals: gate minus random skipping is +0.14 on QNLI, 0.00 on SST-2, -0.39 on MRPC and -0.24 on RTE; gate minus plain training at equal compute on QNLI is -0.32" src="figures/readme/paired_differences_light.svg" width="760">
+</picture>
+</p>
+
+### Across four GLUE tasks (60% skipped)
+
+<p align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="figures/readme/cost_by_task_dark.svg">
+  <img alt="Accuracy relative to full fine-tuning: about half a point lower on QNLI and SST-2, and 7 to 9 points lower on MRPC and RTE, for the gate, random skipping and plain training alike" src="figures/readme/cost_by_task_light.svg" width="760">
+</picture>
+</p>
+
+Validation accuracy in percent, mean over seeds. Plain training uses as many backward passes as the gate.
+
+| Task | Seeds | Full fine-tuning | LERNA gate | Random skipping | Plain training |
+|---|---:|---:|---:|---:|---:|
+| QNLI | 24 | 93.13 | 92.65 | 92.51 | 92.64 |
+| SST-2 | 10 | 94.38 | 93.53 | 93.53 | 93.44 |
+| MRPC | 12 | 83.80 | 76.37 | 76.76 | 76.25 |
+| RTE | 12 | 68.02 | 60.14 | 60.38 | 59.12 |
+
+On QNLI and SST-2 skipping costs less than one point. On the two small tasks, MRPC and RTE, the gate, random skipping and plain training all lose 7 to 9 points against full fine-tuning.
 
 ### What this means
 
@@ -70,7 +116,8 @@ docs/                design notes, decisions and the v4 supervisor sign-off
   preregistration/   pre-registrations v1 to v3 and the deviations log
   project_notes/     roadmaps, plans and working notes from the project
 figures/phase1_1/    figures from the Phase 1.1 study
-results/             consolidated results of the v4 forward-pass gate studies
+figures/readme/      README figures, drawn from results/ by scripts/make_readme_figures.py
+results/             consolidated results of the v4 studies and the Step 5 study
 ```
 
 ## Code

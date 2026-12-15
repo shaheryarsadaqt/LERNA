@@ -1,0 +1,6987 @@
+{
+ "version": "LERNA_STEP5_MAIN_CHECK 2026-11-05",
+ "runs_ok": 216,
+ "runs_planned": 216,
+ "lost_seeds_by_arm": {
+  "gate_s1_p4": 0,
+  "control_uniform_p4": 0,
+  "gate_loss_p4": 0,
+  "gate_s1inv_p4": 0,
+  "gate_s1_p1": 0,
+  "control_uniform_p1": 0,
+  "full_finetune": 0,
+  "reduced_steps": 0,
+  "equal_compute": 0
+ },
+ "analysis_withheld": false,
+ "table": {
+  "gate_s1_p4": {
+   "label": "A1",
+   "n": 24,
+   "lost_seeds": 0,
+   "mean": 92.64521935444505,
+   "sd": 0.23927584268709243,
+   "wall_mean": 1036.6885723134521,
+   "compute_fraction_mean": 0.6006177053190785
+  },
+  "control_uniform_p4": {
+   "label": "A2",
+   "n": 24,
+   "lost_seeds": 0,
+   "mean": 92.505644029532,
+   "sd": 0.23528116156045015,
+   "wall_mean": 1034.210689563246,
+   "compute_fraction_mean": 0.5999253714878385
+  },
+  "gate_loss_p4": {
+   "label": "A3",
+   "n": 24,
+   "lost_seeds": 0,
+   "mean": 92.6475074745256,
+   "sd": 0.1964595673690376,
+   "wall_mean": 1034.2789294548857,
+   "compute_fraction_mean": 0.599899780631398
+  },
+  "gate_s1inv_p4": {
+   "label": "A4",
+   "n": 24,
+   "lost_seeds": 0,
+   "mean": 92.22496796631886,
+   "sd": 0.20342404146890947,
+   "wall_mean": 1034.6750559216016,
+   "compute_fraction_mean": 0.5997157382691685
+  },
+  "gate_s1_p1": {
+   "label": "A5",
+   "n": 24,
+   "lost_seeds": 0,
+   "mean": 92.67877844895965,
+   "sd": 0.23363844835523223,
+   "wall_mean": 1036.9789321079636,
+   "compute_fraction_mean": 0.6005808755684858
+  },
+  "control_uniform_p1": {
+   "label": "A6",
+   "n": 24,
+   "lost_seeds": 0,
+   "mean": 92.54835560436878,
+   "sd": 0.21002493761510255,
+   "wall_mean": 1034.4183865570424,
+   "compute_fraction_mean": 0.6001287371670249
+  },
+  "full_finetune": {
+   "label": "A7",
+   "n": 24,
+   "lost_seeds": 0,
+   "mean": 93.1402159985356,
+   "sd": 0.16934508291590442,
+   "wall_mean": 1706.165963496848,
+   "compute_fraction_mean": 1.0
+  },
+  "reduced_steps": {
+   "label": "A8",
+   "n": 24,
+   "lost_seeds": 0,
+   "mean": 92.63759228750992,
+   "sd": 0.2057546092612758,
+   "wall_mean": 681.4811886072566,
+   "compute_fraction_mean": 0.40006710161719
+  },
+  "equal_compute": {
+   "label": "A9",
+   "n": 24,
+   "lost_seeds": 0,
+   "mean": 92.9655561657209,
+   "sd": 0.2122029694314687,
+   "wall_mean": 1023.4770726464631,
+   "compute_fraction_mean": 0.6002242763103997
+  }
+ },
+ "analysis": {
+  "co_primary": [
+   {
+    "n": 24,
+    "mean": 0.13957532491305305,
+    "sd": 0.28866136393979447,
+    "se": 0.05892275417569405,
+    "t_quantile": 2.0686576104190406,
+    "ci95": [
+     0.01768432106065325,
+     0.26146632876545284
+    ],
+    "t": 2.36878480759524,
+    "p_two_sided": 0.026624644768935477,
+    "id": "C1",
+    "label": "S1 P4 - uniform P4",
+    "by_seed": {
+     "11": 0.4759289767527042,
+     "13": -0.018304960644333068,
+     "17": 0.5857587406187137,
+     "19": -0.16474464579900872,
+     "23": 0.03660992128867724,
+     "29": -0.054914881932999204,
+     "31": 0.2379644883763521,
+     "37": 0.36609921288669467,
+     "41": 0.10982976386599841,
+     "43": 0.4027091341753608,
+     "47": 0.12813472451034258,
+     "53": 0.6040637012630468,
+     "59": -0.07321984257733227,
+     "61": 0.07321984257734337,
+     "67": 0.4027091341753608,
+     "71": -0.036609921288666136,
+     "73": 0.6223686619073798,
+     "79": 0.01830496064434417,
+     "83": 0.0,
+     "89": -0.16474464579901982,
+     "97": -0.32948929159802853,
+     "107": 0.3477942522423616,
+     "109": -0.4210140948196939,
+     "113": 0.20135456708767485
+    },
+    "bootstrap_ci95": [
+     0.02593202757947601,
+     0.2524559155531167
+    ],
+    "p_holm": 0.026624644768935477,
+    "reading": "entirely above 0: a candidate main claim, to be confirmed in Steps 7-8 on untouched tasks"
+   },
+   {
+    "n": 24,
+    "mean": -0.3203368112758555,
+    "sd": 0.3105047604601552,
+    "se": 0.06338151881937483,
+    "t_quantile": 2.0686576104190406,
+    "ci95": [
+     -0.4514514725414729,
+     -0.18922215001023812
+    ],
+    "t": -5.054104370530374,
+    "p_two_sided": 4.0791975926544625e-05,
+    "id": "C2",
+    "label": "S1 P4 - equal-compute",
+    "by_seed": {
+     "11": -0.2379644883763521,
+     "13": -0.5308438586857034,
+     "17": 0.12813472451034258,
+     "19": -0.6223686619073798,
+     "23": -0.7688083470620444,
+     "29": 0.018304960644333068,
+     "31": 0.10982976386600951,
+     "37": -0.018304960644333068,
+     "41": 0.07321984257733227,
+     "43": -0.12813472451034258,
+     "47": -0.38440417353102774,
+     "53": -0.45762401610836,
+     "59": -0.91524803221672,
+     "61": -0.3477942522423616,
+     "67": -0.45762401610836,
+     "71": -0.8420281896393877,
+     "73": -0.10982976386600951,
+     "79": -0.12813472451034258,
+     "83": -0.18304960644334178,
+     "89": -0.2928793703093624,
+     "97": -0.7688083470620555,
+     "107": 0.0,
+     "109": -0.4027091341753608,
+     "113": -0.421014094819705
+    },
+    "bootstrap_ci95": [
+     -0.44313258893159957,
+     -0.20211727378119473
+    ],
+    "p_holm": 8.158395185308925e-05,
+    "reading": "entirely below 0: the method loses on this question"
+   }
+  ],
+  "secondary": [
+   {
+    "n": 24,
+    "mean": -0.0022881200805416335,
+    "sd": 0.24183957660447644,
+    "se": 0.04936529685764098,
+    "t_quantile": 2.0686576104190406,
+    "ci95": [
+     -0.1044080171156958,
+     0.09983177695461254
+    ],
+    "t": -0.046350781342206555,
+    "p_two_sided": 0.9634307735012981,
+    "label": "A1 - A3",
+    "arms": [
+     "gate_s1_p4",
+     "gate_loss_p4"
+    ],
+    "exploratory": true
+   },
+   {
+    "n": 24,
+    "mean": 0.4202513881261832,
+    "sd": 0.28060865145440717,
+    "se": 0.057279001122815865,
+    "t_quantile": 2.0686576104190406,
+    "ci95": [
+     0.3017607465362694,
+     0.538742029716097
+    ],
+    "t": 7.336918938671663,
+    "p_two_sided": 1.8310421773052345e-07,
+    "label": "A1 - A4",
+    "arms": [
+     "gate_s1_p4",
+     "gate_s1inv_p4"
+    ],
+    "exploratory": true
+   },
+   {
+    "n": 24,
+    "mean": -0.03355909451461201,
+    "sd": 0.24198134920855732,
+    "se": 0.049394236069266295,
+    "t_quantile": 2.0686576104190406,
+    "ci95": [
+     -0.1357388568701344,
+     0.0686206678409104
+    ],
+    "t": -0.6794131701430016,
+    "p_two_sided": 0.5036569230617891,
+    "label": "A1 - A5",
+    "arms": [
+     "gate_s1_p4",
+     "gate_s1_p1"
+    ],
+    "exploratory": true
+   },
+   {
+    "n": 24,
+    "mean": -0.04271157483678086,
+    "sd": 0.2354513767189439,
+    "se": 0.048061311016435924,
+    "t_quantile": 2.0686576104190406,
+    "ci95": [
+     -0.14213397163764752,
+     0.056710821964085785
+    ],
+    "t": -0.8886893414575069,
+    "p_two_sided": 0.38337045267091274,
+    "label": "A2 - A6",
+    "arms": [
+     "control_uniform_p4",
+     "control_uniform_p1"
+    ],
+    "exploratory": true
+   },
+   {
+    "n": 24,
+    "mean": -0.49499664409054694,
+    "sd": 0.264520473240002,
+    "se": 0.05399501549646142,
+    "t_quantile": 2.0686576104190406,
+    "ci95": [
+     -0.6066938438219959,
+     -0.383299444359098
+    ],
+    "t": -9.167450727428474,
+    "p_two_sided": 3.839146065923002e-09,
+    "label": "A1 - A7",
+    "arms": [
+     "gate_s1_p4",
+     "full_finetune"
+    ],
+    "exploratory": true
+   },
+   {
+    "n": 24,
+    "mean": 0.007627066935140166,
+    "sd": 0.29554911116524524,
+    "se": 0.06032870969066279,
+    "t_quantile": 2.0686576104190406,
+    "ci95": [
+     -0.11717237749321036,
+     0.13242651136349068
+    ],
+    "t": 0.12642516265055515,
+    "p_two_sided": 0.9004940948244395,
+    "label": "A1 - A8",
+    "arms": [
+     "gate_s1_p4",
+     "reduced_steps"
+    ],
+    "exploratory": true
+   },
+   {
+    "n": 24,
+    "mean": 0.3279638782109957,
+    "sd": 0.19670042133708432,
+    "se": 0.04015130537219312,
+    "t_quantile": 2.0686576104190406,
+    "ci95": [
+     0.2449045747845495,
+     0.4110231816374419
+    ],
+    "t": 8.168199643096232,
+    "p_two_sided": 2.9959584852248484e-08,
+    "label": "A9 - A8",
+    "arms": [
+     "equal_compute",
+     "reduced_steps"
+    ],
+    "exploratory": true
+   },
+   {
+    "n": 24,
+    "mean": -0.17465983281469144,
+    "sd": 0.19722280145020987,
+    "se": 0.040257935766271034,
+    "t_quantile": 2.0686576104190406,
+    "ci95": [
+     -0.25793971801734894,
+     -0.09137994761203397
+    ],
+    "t": -4.338519337621508,
+    "p_two_sided": 0.0002421595403269645,
+    "label": "A9 - A7",
+    "arms": [
+     "equal_compute",
+     "full_finetune"
+    ],
+    "exploratory": true
+   }
+  ]
+ },
+ "pilot_reproduction": {
+  "control_uniform_p1_seed11": {
+   "comparable": true,
+   "same_accuracy": true,
+   "same_batch_log": true
+  },
+  "control_uniform_p1_seed13": {
+   "comparable": true,
+   "same_accuracy": true,
+   "same_batch_log": true
+  },
+  "control_uniform_p1_seed17": {
+   "comparable": true,
+   "same_accuracy": true,
+   "same_batch_log": true
+  },
+  "control_uniform_p4_seed11": {
+   "comparable": true,
+   "same_accuracy": true,
+   "same_batch_log": true
+  },
+  "control_uniform_p4_seed13": {
+   "comparable": true,
+   "same_accuracy": true,
+   "same_batch_log": true
+  },
+  "control_uniform_p4_seed17": {
+   "comparable": true,
+   "same_accuracy": true,
+   "same_batch_log": true
+  },
+  "equal_compute_seed11": {
+   "comparable": true,
+   "same_accuracy": true,
+   "same_batch_log": true
+  },
+  "equal_compute_seed13": {
+   "comparable": true,
+   "same_accuracy": true,
+   "same_batch_log": true
+  },
+  "equal_compute_seed17": {
+   "comparable": true,
+   "same_accuracy": true,
+   "same_batch_log": true
+  },
+  "full_finetune_seed11": {
+   "comparable": true,
+   "same_accuracy": true,
+   "same_batch_log": true
+  },
+  "full_finetune_seed13": {
+   "comparable": true,
+   "same_accuracy": true,
+   "same_batch_log": true
+  },
+  "full_finetune_seed17": {
+   "comparable": true,
+   "same_accuracy": true,
+   "same_batch_log": true
+  },
+  "gate_loss_p4_seed11": {
+   "comparable": true,
+   "same_accuracy": true,
+   "same_batch_log": true
+  },
+  "gate_loss_p4_seed13": {
+   "comparable": true,
+   "same_accuracy": true,
+   "same_batch_log": true
+  },
+  "gate_loss_p4_seed17": {
+   "comparable": true,
+   "same_accuracy": true,
+   "same_batch_log": true
+  },
+  "gate_s1_p1_seed11": {
+   "comparable": true,
+   "same_accuracy": true,
+   "same_batch_log": true
+  },
+  "gate_s1_p1_seed13": {
+   "comparable": true,
+   "same_accuracy": true,
+   "same_batch_log": true
+  },
+  "gate_s1_p1_seed17": {
+   "comparable": true,
+   "same_accuracy": true,
+   "same_batch_log": true
+  },
+  "gate_s1_p4_seed11": {
+   "comparable": true,
+   "same_accuracy": true,
+   "same_batch_log": true
+  },
+  "gate_s1_p4_seed13": {
+   "comparable": true,
+   "same_accuracy": true,
+   "same_batch_log": true
+  },
+  "gate_s1_p4_seed17": {
+   "comparable": true,
+   "same_accuracy": true,
+   "same_batch_log": true
+  },
+  "gate_s1inv_p4_seed11": {
+   "comparable": true,
+   "same_accuracy": true,
+   "same_batch_log": true
+  },
+  "gate_s1inv_p4_seed13": {
+   "comparable": true,
+   "same_accuracy": true,
+   "same_batch_log": true
+  },
+  "gate_s1inv_p4_seed17": {
+   "comparable": true,
+   "same_accuracy": true,
+   "same_batch_log": true
+  },
+  "reduced_steps_seed11": {
+   "comparable": true,
+   "same_accuracy": true,
+   "same_batch_log": true
+  },
+  "reduced_steps_seed13": {
+   "comparable": true,
+   "same_accuracy": true,
+   "same_batch_log": true
+  },
+  "reduced_steps_seed17": {
+   "comparable": true,
+   "same_accuracy": true,
+   "same_batch_log": true
+  }
+ },
+ "numpy": "2.2.6",
+ "scipy": "1.15.3",
+ "runs": [
+  {
+   "name": "full_finetune_seed11",
+   "gpu": 0,
+   "seed": 11,
+   "arm": "full_finetune",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 65207976,
+    "padded_tokens_all": 21735992,
+    "accuracy": 0.9300750503386418,
+    "loss": 0.20493494195694148,
+    "wall_seconds": 1675.1347371300217,
+    "seconds_per_step": 0.2558238755543711,
+    "run_seconds": 1730.7,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/full_finetune_seed11/qnli/full_finetune/v749548852831fe98/seed11/attemptfull_finetune_seed11/execution_manifest.json"
+  },
+  {
+   "name": "full_finetune_seed13",
+   "gpu": 1,
+   "seed": 13,
+   "arm": "full_finetune",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 65142612,
+    "padded_tokens_all": 21714204,
+    "accuracy": 0.933369943254622,
+    "loss": 0.1945214916307717,
+    "wall_seconds": 1714.8998587068636,
+    "seconds_per_step": 0.26189674079212943,
+    "run_seconds": 1770.9,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/full_finetune_seed13/qnli/full_finetune/v71cf0131fb6c99bb/seed13/attemptfull_finetune_seed13/execution_manifest.json"
+  },
+  {
+   "name": "full_finetune_seed17",
+   "gpu": 2,
+   "seed": 17,
+   "arm": "full_finetune",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 65073504,
+    "padded_tokens_all": 21691168,
+    "accuracy": 0.9295259015193117,
+    "loss": 0.20426007525924797,
+    "wall_seconds": 1718.2493037458044,
+    "seconds_per_step": 0.2624082626368058,
+    "run_seconds": 1774.5,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/full_finetune_seed17/qnli/full_finetune/vfc0ed07129cb74ae/seed17/attemptfull_finetune_seed17/execution_manifest.json"
+  },
+  {
+   "name": "full_finetune_seed19",
+   "gpu": 3,
+   "seed": 19,
+   "arm": "full_finetune",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 65112960,
+    "padded_tokens_all": 21704320,
+    "accuracy": 0.9315394471901886,
+    "loss": 0.19224331602549655,
+    "wall_seconds": 1705.7446361109614,
+    "seconds_per_step": 0.26049856996196724,
+    "run_seconds": 1760.5,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/full_finetune_seed19/qnli/full_finetune/vf1a956a1fee11eec/seed19/attemptfull_finetune_seed19/execution_manifest.json"
+  },
+  {
+   "name": "full_finetune_seed23",
+   "gpu": 4,
+   "seed": 23,
+   "arm": "full_finetune",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 65198124,
+    "padded_tokens_all": 21732708,
+    "accuracy": 0.9337360424675087,
+    "loss": 0.1902254597239064,
+    "wall_seconds": 1713.9939887570217,
+    "seconds_per_step": 0.26175839779429166,
+    "run_seconds": 1771.3,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/full_finetune_seed23/qnli/full_finetune/v9e538bb21a8795e7/seed23/attemptfull_finetune_seed23/execution_manifest.json"
+  },
+  {
+   "name": "full_finetune_seed29",
+   "gpu": 5,
+   "seed": 29,
+   "arm": "full_finetune",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 65318862,
+    "padded_tokens_all": 21772954,
+    "accuracy": 0.9311733479773019,
+    "loss": 0.20427061565276272,
+    "wall_seconds": 1694.37145754206,
+    "seconds_per_step": 0.25876167647251985,
+    "run_seconds": 1749.7,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/full_finetune_seed29/qnli/full_finetune/v4045f6604712a013/seed29/attemptfull_finetune_seed29/execution_manifest.json"
+  },
+  {
+   "name": "full_finetune_seed31",
+   "gpu": 6,
+   "seed": 31,
+   "arm": "full_finetune",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 65249223,
+    "padded_tokens_all": 21749741,
+    "accuracy": 0.9319055464030752,
+    "loss": 0.20097170068889053,
+    "wall_seconds": 1698.49524345994,
+    "seconds_per_step": 0.2593914544074435,
+    "run_seconds": 1754.2,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/full_finetune_seed31/qnli/full_finetune/v329366fcb4bc6b5c/seed31/attemptfull_finetune_seed31/execution_manifest.json"
+  },
+  {
+   "name": "full_finetune_seed37",
+   "gpu": 7,
+   "seed": 37,
+   "arm": "full_finetune",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 65293782,
+    "padded_tokens_all": 21764594,
+    "accuracy": 0.9315394471901886,
+    "loss": 0.19882286029727866,
+    "wall_seconds": 1719.738455859013,
+    "seconds_per_step": 0.2626356835459702,
+    "run_seconds": 1775.6,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/full_finetune_seed37/qnli/full_finetune/ve6c3a364a2e0f635/seed37/attemptfull_finetune_seed37/execution_manifest.json"
+  },
+  {
+   "name": "full_finetune_seed41",
+   "gpu": 0,
+   "seed": 41,
+   "arm": "full_finetune",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 65142972,
+    "padded_tokens_all": 21714324,
+    "accuracy": 0.9319055464030752,
+    "loss": 0.19904102217293518,
+    "wall_seconds": 1679.4140803199261,
+    "seconds_per_step": 0.2564774099450101,
+    "run_seconds": 1733.3,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/full_finetune_seed41/qnli/full_finetune/vf26b8fd1195fc2dd/seed41/attemptfull_finetune_seed41/execution_manifest.json"
+  },
+  {
+   "name": "full_finetune_seed43",
+   "gpu": 5,
+   "seed": 43,
+   "arm": "full_finetune",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 65307495,
+    "padded_tokens_all": 21769165,
+    "accuracy": 0.9302580999450851,
+    "loss": 0.2030015183950592,
+    "wall_seconds": 1688.9323992929421,
+    "seconds_per_step": 0.2579310322683174,
+    "run_seconds": 1744.0,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/full_finetune_seed43/qnli/full_finetune/vc80e971747d88184/seed43/attemptfull_finetune_seed43/execution_manifest.json"
+  },
+  {
+   "name": "full_finetune_seed47",
+   "gpu": 6,
+   "seed": 47,
+   "arm": "full_finetune",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 65230866,
+    "padded_tokens_all": 21743622,
+    "accuracy": 0.9293428519128684,
+    "loss": 0.2074397746136004,
+    "wall_seconds": 1702.1319445609115,
+    "seconds_per_step": 0.2599468455346536,
+    "run_seconds": 1758.1,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/full_finetune_seed47/qnli/full_finetune/v7d8a3e512443f333/seed47/attemptfull_finetune_seed47/execution_manifest.json"
+  },
+  {
+   "name": "full_finetune_seed53",
+   "gpu": 3,
+   "seed": 53,
+   "arm": "full_finetune",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 65197839,
+    "padded_tokens_all": 21732613,
+    "accuracy": 0.9306241991579718,
+    "loss": 0.194553551622282,
+    "wall_seconds": 1711.700520203216,
+    "seconds_per_step": 0.26140814297544535,
+    "run_seconds": 1767.9,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/full_finetune_seed53/qnli/full_finetune/v0feed84a961baa20/seed53/attemptfull_finetune_seed53/execution_manifest.json"
+  },
+  {
+   "name": "full_finetune_seed59",
+   "gpu": 1,
+   "seed": 59,
+   "arm": "full_finetune",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 65360031,
+    "padded_tokens_all": 21786677,
+    "accuracy": 0.9300750503386418,
+    "loss": 0.19323647049523832,
+    "wall_seconds": 1724.014869126957,
+    "seconds_per_step": 0.26328877048365257,
+    "run_seconds": 1780.1,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/full_finetune_seed59/qnli/full_finetune/v9188d7b011622b1e/seed59/attemptfull_finetune_seed59/execution_manifest.json"
+  },
+  {
+   "name": "full_finetune_seed61",
+   "gpu": 4,
+   "seed": 61,
+   "arm": "full_finetune",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 65151969,
+    "padded_tokens_all": 21717323,
+    "accuracy": 0.932820794435292,
+    "loss": 0.19407975642307543,
+    "wall_seconds": 1714.662248329958,
+    "seconds_per_step": 0.2618604533185641,
+    "run_seconds": 1771.1,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/full_finetune_seed61/qnli/full_finetune/v1ad0ac244ebc2136/seed61/attemptfull_finetune_seed61/execution_manifest.json"
+  },
+  {
+   "name": "full_finetune_seed67",
+   "gpu": 2,
+   "seed": 67,
+   "arm": "full_finetune",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 65268876,
+    "padded_tokens_all": 21756292,
+    "accuracy": 0.9308072487644151,
+    "loss": 0.20324031587771263,
+    "wall_seconds": 1720.5301801229361,
+    "seconds_per_step": 0.26275659439873794,
+    "run_seconds": 1774.4,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/full_finetune_seed67/qnli/full_finetune/ve8b81355928ff1ba/seed67/attemptfull_finetune_seed67/execution_manifest.json"
+  },
+  {
+   "name": "full_finetune_seed71",
+   "gpu": 7,
+   "seed": 71,
+   "arm": "full_finetune",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 65199942,
+    "padded_tokens_all": 21733314,
+    "accuracy": 0.9359326377448288,
+    "loss": 0.1989325630169484,
+    "wall_seconds": 1714.676622146042,
+    "seconds_per_step": 0.26186264846457574,
+    "run_seconds": 1769.3,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/full_finetune_seed71/qnli/full_finetune/vae53c880f6eb06c5/seed71/attemptfull_finetune_seed71/execution_manifest.json"
+  },
+  {
+   "name": "full_finetune_seed73",
+   "gpu": 0,
+   "seed": 73,
+   "arm": "full_finetune",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 65113383,
+    "padded_tokens_all": 21704461,
+    "accuracy": 0.9306241991579718,
+    "loss": 0.20586904260661823,
+    "wall_seconds": 1677.1676586510148,
+    "seconds_per_step": 0.256134340050552,
+    "run_seconds": 1730.6,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/full_finetune_seed73/qnli/full_finetune/vdd8d938e10aac472/seed73/attemptfull_finetune_seed73/execution_manifest.json"
+  },
+  {
+   "name": "full_finetune_seed79",
+   "gpu": 5,
+   "seed": 79,
+   "arm": "full_finetune",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 65117889,
+    "padded_tokens_all": 21705963,
+    "accuracy": 0.9319055464030752,
+    "loss": 0.19948185811478336,
+    "wall_seconds": 1690.2947589419782,
+    "seconds_per_step": 0.25813908963683235,
+    "run_seconds": 1744.4,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/full_finetune_seed79/qnli/full_finetune/va9ca1494c355207f/seed79/attemptfull_finetune_seed79/execution_manifest.json"
+  },
+  {
+   "name": "full_finetune_seed83",
+   "gpu": 6,
+   "seed": 83,
+   "arm": "full_finetune",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 65314449,
+    "padded_tokens_all": 21771483,
+    "accuracy": 0.9342851912868387,
+    "loss": 0.19792653874187446,
+    "wall_seconds": 1704.8209573200438,
+    "seconds_per_step": 0.2603575072266408,
+    "run_seconds": 1760.1,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/full_finetune_seed83/qnli/full_finetune/vf1bb8ceaf321b837/seed83/attemptfull_finetune_seed83/execution_manifest.json"
+  },
+  {
+   "name": "full_finetune_seed89",
+   "gpu": 3,
+   "seed": 89,
+   "arm": "full_finetune",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 65074746,
+    "padded_tokens_all": 21691582,
+    "accuracy": 0.9289767526999817,
+    "loss": 0.20331051179216214,
+    "wall_seconds": 1709.74127825303,
+    "seconds_per_step": 0.2611089307044945,
+    "run_seconds": 1765.7,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/full_finetune_seed89/qnli/full_finetune/v857f35f9ca88c341/seed89/attemptfull_finetune_seed89/execution_manifest.json"
+  },
+  {
+   "name": "full_finetune_seed97",
+   "gpu": 4,
+   "seed": 97,
+   "arm": "full_finetune",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 65235999,
+    "padded_tokens_all": 21745333,
+    "accuracy": 0.9293428519128684,
+    "loss": 0.21175383065191136,
+    "wall_seconds": 1709.7067259380128,
+    "seconds_per_step": 0.2611036539306678,
+    "run_seconds": 1763.2,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/full_finetune_seed97/qnli/full_finetune/va44b3bdf6f9bf372/seed97/attemptfull_finetune_seed97/execution_manifest.json"
+  },
+  {
+   "name": "full_finetune_seed107",
+   "gpu": 7,
+   "seed": 107,
+   "arm": "full_finetune",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 65131290,
+    "padded_tokens_all": 21710430,
+    "accuracy": 0.9319055464030752,
+    "loss": 0.2063375547645556,
+    "wall_seconds": 1712.7200919459574,
+    "seconds_per_step": 0.26156385032772717,
+    "run_seconds": 1768.0,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/full_finetune_seed107/qnli/full_finetune/vc7e920d5783ded63/seed107/attemptfull_finetune_seed107/execution_manifest.json"
+  },
+  {
+   "name": "full_finetune_seed109",
+   "gpu": 2,
+   "seed": 109,
+   "arm": "full_finetune",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 65183565,
+    "padded_tokens_all": 21727855,
+    "accuracy": 0.9308072487644151,
+    "loss": 0.20956405739785985,
+    "wall_seconds": 1725.6764321818482,
+    "seconds_per_step": 0.26354252171378256,
+    "run_seconds": 1781.3,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/full_finetune_seed109/qnli/full_finetune/v031f5a10779ee888/seed109/attemptfull_finetune_seed109/execution_manifest.json"
+  },
+  {
+   "name": "full_finetune_seed113",
+   "gpu": 1,
+   "seed": 113,
+   "arm": "full_finetune",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 65178981,
+    "padded_tokens_all": 21726327,
+    "accuracy": 0.9311733479773019,
+    "loss": 0.20590343105799547,
+    "wall_seconds": 1721.1646752778906,
+    "seconds_per_step": 0.26285349347554837,
+    "run_seconds": 1778.2,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/full_finetune_seed113/qnli/full_finetune/vfa1bfd3c0dfe2b69/seed113/attemptfull_finetune_seed113/execution_manifest.json"
+  },
+  {
+   "name": "gate_s1_p4_seed11",
+   "gpu": 0,
+   "seed": 11,
+   "arm": "gate_s1_p4",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 39090552,
+    "padded_tokens_all": 21735992,
+    "accuracy": 0.929159802306425,
+    "loss": 0.19001907469718726,
+    "wall_seconds": 1020.5148608009331,
+    "seconds_per_step": 0.1558513837509061,
+    "run_seconds": 1076.9,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/gate_s1_p4_seed11/qnli/gate_s1_p4/ve5def327c6a42915/seed11/attemptgate_s1_p4_seed11/execution_manifest.json"
+  },
+  {
+   "name": "gate_s1_p4_seed13",
+   "gpu": 5,
+   "seed": 13,
+   "arm": "gate_s1_p4",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 39143580,
+    "padded_tokens_all": 21714204,
+    "accuracy": 0.9245835621453414,
+    "loss": 0.19035409611593382,
+    "wall_seconds": 1028.863835111959,
+    "seconds_per_step": 0.15712642564324358,
+    "run_seconds": 1083.3,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/gate_s1_p4_seed13/qnli/gate_s1_p4/v11036c52d84596dd/seed13/attemptgate_s1_p4_seed13/execution_manifest.json"
+  },
+  {
+   "name": "gate_s1_p4_seed17",
+   "gpu": 6,
+   "seed": 17,
+   "arm": "gate_s1_p4",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 39118752,
+    "padded_tokens_all": 21691168,
+    "accuracy": 0.9289767526999817,
+    "loss": 0.19274580174262285,
+    "wall_seconds": 1030.2614111260045,
+    "seconds_per_step": 0.15733986119822915,
+    "run_seconds": 1085.4,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/gate_s1_p4_seed17/qnli/gate_s1_p4/vee73ca6a3e3c6cf4/seed17/attemptgate_s1_p4_seed17/execution_manifest.json"
+  },
+  {
+   "name": "gate_s1_p4_seed19",
+   "gpu": 3,
+   "seed": 19,
+   "arm": "gate_s1_p4",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 39057280,
+    "padded_tokens_all": 21704320,
+    "accuracy": 0.9264140582097748,
+    "loss": 0.18758754952637327,
+    "wall_seconds": 1037.4137762049213,
+    "seconds_per_step": 0.15843215885841805,
+    "run_seconds": 1093.2,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/gate_s1_p4_seed19/qnli/gate_s1_p4/vf5c618267263a13b/seed19/attemptgate_s1_p4_seed19/execution_manifest.json"
+  },
+  {
+   "name": "gate_s1_p4_seed23",
+   "gpu": 4,
+   "seed": 23,
+   "arm": "gate_s1_p4",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 39145380,
+    "padded_tokens_all": 21732708,
+    "accuracy": 0.9258649093904449,
+    "loss": 0.18594289028926056,
+    "wall_seconds": 1038.0211461030412,
+    "seconds_per_step": 0.15852491540974972,
+    "run_seconds": 1092.9,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/gate_s1_p4_seed23/qnli/gate_s1_p4/v75353a7283f03ede/seed23/attemptgate_s1_p4_seed23/execution_manifest.json"
+  },
+  {
+   "name": "gate_s1_p4_seed29",
+   "gpu": 7,
+   "seed": 29,
+   "arm": "gate_s1_p4",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 39227930,
+    "padded_tokens_all": 21772954,
+    "accuracy": 0.9264140582097748,
+    "loss": 0.18990633042494107,
+    "wall_seconds": 1043.748590759933,
+    "seconds_per_step": 0.15939960152106492,
+    "run_seconds": 1097.7,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/gate_s1_p4_seed29/qnli/gate_s1_p4/v80d205476dcad532/seed29/attemptgate_s1_p4_seed29/execution_manifest.json"
+  },
+  {
+   "name": "gate_s1_p4_seed31",
+   "gpu": 1,
+   "seed": 31,
+   "arm": "gate_s1_p4",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 39205165,
+    "padded_tokens_all": 21749741,
+    "accuracy": 0.9297089511257551,
+    "loss": 0.18928124467990085,
+    "wall_seconds": 1043.0889379491564,
+    "seconds_per_step": 0.15929886040762925,
+    "run_seconds": 1099.8,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/gate_s1_p4_seed31/qnli/gate_s1_p4/v23269f692bddb44b/seed31/attemptgate_s1_p4_seed31/execution_manifest.json"
+  },
+  {
+   "name": "gate_s1_p4_seed37",
+   "gpu": 2,
+   "seed": 37,
+   "arm": "gate_s1_p4",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 39147826,
+    "padded_tokens_all": 21764594,
+    "accuracy": 0.9275123558484349,
+    "loss": 0.19077132105194516,
+    "wall_seconds": 1046.3934192289598,
+    "seconds_per_step": 0.15980351545952348,
+    "run_seconds": 1101.8,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/gate_s1_p4_seed37/qnli/gate_s1_p4/vd6e9415a3ea8605c/seed37/attemptgate_s1_p4_seed37/execution_manifest.json"
+  },
+  {
+   "name": "gate_s1_p4_seed41",
+   "gpu": 0,
+   "seed": 41,
+   "arm": "gate_s1_p4",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 39182548,
+    "padded_tokens_all": 21714324,
+    "accuracy": 0.9269632070291048,
+    "loss": 0.19075300609827608,
+    "wall_seconds": 1021.3559023188427,
+    "seconds_per_step": 0.1559798262551684,
+    "run_seconds": 1076.4,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/gate_s1_p4_seed41/qnli/gate_s1_p4/va6dc2b28990037ed/seed41/attemptgate_s1_p4_seed41/execution_manifest.json"
+  },
+  {
+   "name": "gate_s1_p4_seed43",
+   "gpu": 5,
+   "seed": 43,
+   "arm": "gate_s1_p4",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 39084365,
+    "padded_tokens_all": 21769165,
+    "accuracy": 0.9287937030935384,
+    "loss": 0.1881806157937138,
+    "wall_seconds": 1025.291370023042,
+    "seconds_per_step": 0.15658084453620066,
+    "run_seconds": 1080.9,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/gate_s1_p4_seed43/qnli/gate_s1_p4/vf4f66164c65f3457/seed43/attemptgate_s1_p4_seed43/execution_manifest.json"
+  },
+  {
+   "name": "gate_s1_p4_seed47",
+   "gpu": 6,
+   "seed": 47,
+   "arm": "gate_s1_p4",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 39158406,
+    "padded_tokens_all": 21743622,
+    "accuracy": 0.9254988101775581,
+    "loss": 0.19672952377706707,
+    "wall_seconds": 1030.8533344138414,
+    "seconds_per_step": 0.15743025876814926,
+    "run_seconds": 1087.0,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/gate_s1_p4_seed47/qnli/gate_s1_p4/vccc813c22db5b551/seed47/attemptgate_s1_p4_seed47/execution_manifest.json"
+  },
+  {
+   "name": "gate_s1_p4_seed53",
+   "gpu": 3,
+   "seed": 53,
+   "arm": "gate_s1_p4",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 39060997,
+    "padded_tokens_all": 21732613,
+    "accuracy": 0.9249496613582281,
+    "loss": 0.19297426653152722,
+    "wall_seconds": 1036.4645216190256,
+    "seconds_per_step": 0.1582871902289288,
+    "run_seconds": 1093.0,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/gate_s1_p4_seed53/qnli/gate_s1_p4/v2c769b434e03abb0/seed53/attemptgate_s1_p4_seed53/execution_manifest.json"
+  },
+  {
+   "name": "gate_s1_p4_seed59",
+   "gpu": 4,
+   "seed": 59,
+   "arm": "gate_s1_p4",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 39314293,
+    "padded_tokens_all": 21786677,
+    "accuracy": 0.9218378180486912,
+    "loss": 0.1993843031010304,
+    "wall_seconds": 1042.4875701889396,
+    "seconds_per_step": 0.15920702049311844,
+    "run_seconds": 1096.8,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/gate_s1_p4_seed59/qnli/gate_s1_p4/vff5145db4f412924/seed59/attemptgate_s1_p4_seed59/execution_manifest.json"
+  },
+  {
+   "name": "gate_s1_p4_seed61",
+   "gpu": 7,
+   "seed": 61,
+   "arm": "gate_s1_p4",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 39080651,
+    "padded_tokens_all": 21717323,
+    "accuracy": 0.9262310086033315,
+    "loss": 0.18742229721167794,
+    "wall_seconds": 1040.356011348078,
+    "seconds_per_step": 0.15888149226452017,
+    "run_seconds": 1095.5,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/gate_s1_p4_seed61/qnli/gate_s1_p4/v15561eba216af658/seed61/attemptgate_s1_p4_seed61/execution_manifest.json"
+  },
+  {
+   "name": "gate_s1_p4_seed67",
+   "gpu": 1,
+   "seed": 67,
+   "arm": "gate_s1_p4",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 39217028,
+    "padded_tokens_all": 21756292,
+    "accuracy": 0.9262310086033315,
+    "loss": 0.188394872817761,
+    "wall_seconds": 1043.6322022669483,
+    "seconds_per_step": 0.15938182685811672,
+    "run_seconds": 1098.1,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/gate_s1_p4_seed67/qnli/gate_s1_p4/ve2613853de967f83/seed67/attemptgate_s1_p4_seed67/execution_manifest.json"
+  },
+  {
+   "name": "gate_s1_p4_seed71",
+   "gpu": 2,
+   "seed": 71,
+   "arm": "gate_s1_p4",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 39247298,
+    "padded_tokens_all": 21733314,
+    "accuracy": 0.9262310086033315,
+    "loss": 0.19343283926308122,
+    "wall_seconds": 1053.9951569749974,
+    "seconds_per_step": 0.16096444058872897,
+    "run_seconds": 1110.1,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/gate_s1_p4_seed71/qnli/gate_s1_p4/v4c46ccf5d7254b00/seed71/attemptgate_s1_p4_seed71/execution_manifest.json"
+  },
+  {
+   "name": "gate_s1_p4_seed73",
+   "gpu": 0,
+   "seed": 73,
+   "arm": "gate_s1_p4",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 39154445,
+    "padded_tokens_all": 21704461,
+    "accuracy": 0.928610653487095,
+    "loss": 0.18697796366752864,
+    "wall_seconds": 1018.4437038220931,
+    "seconds_per_step": 0.1555350799972653,
+    "run_seconds": 1074.5,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/gate_s1_p4_seed73/qnli/gate_s1_p4/v2701c0cee777b424/seed73/attemptgate_s1_p4_seed73/execution_manifest.json"
+  },
+  {
+   "name": "gate_s1_p4_seed79",
+   "gpu": 5,
+   "seed": 79,
+   "arm": "gate_s1_p4",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 39041899,
+    "padded_tokens_all": 21705963,
+    "accuracy": 0.9271462566355483,
+    "loss": 0.18767994603252272,
+    "wall_seconds": 1024.1490546741989,
+    "seconds_per_step": 0.15640639197834436,
+    "run_seconds": 1078.3,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/gate_s1_p4_seed79/qnli/gate_s1_p4/v520ca52dccc9caca/seed79/attemptgate_s1_p4_seed79/execution_manifest.json"
+  },
+  {
+   "name": "gate_s1_p4_seed83",
+   "gpu": 6,
+   "seed": 83,
+   "arm": "gate_s1_p4",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 39300443,
+    "padded_tokens_all": 21771483,
+    "accuracy": 0.928610653487095,
+    "loss": 0.1909968029709716,
+    "wall_seconds": 1035.0153485140763,
+    "seconds_per_step": 0.15806587484943133,
+    "run_seconds": 1091.0,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/gate_s1_p4_seed83/qnli/gate_s1_p4/vfedd8bf3e6c2beef/seed83/attemptgate_s1_p4_seed83/execution_manifest.json"
+  },
+  {
+   "name": "gate_s1_p4_seed89",
+   "gpu": 3,
+   "seed": 89,
+   "arm": "gate_s1_p4",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 39105726,
+    "padded_tokens_all": 21691582,
+    "accuracy": 0.924400512538898,
+    "loss": 0.18872720633761123,
+    "wall_seconds": 1036.5261138568167,
+    "seconds_per_step": 0.15829659649615405,
+    "run_seconds": 1091.7,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/gate_s1_p4_seed89/qnli/gate_s1_p4/v96e3ffe95a55f08e/seed89/attemptgate_s1_p4_seed89/execution_manifest.json"
+  },
+  {
+   "name": "gate_s1_p4_seed97",
+   "gpu": 4,
+   "seed": 97,
+   "arm": "gate_s1_p4",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 39295477,
+    "padded_tokens_all": 21745333,
+    "accuracy": 0.9216547684422478,
+    "loss": 0.19789700025977963,
+    "wall_seconds": 1045.2183277618606,
+    "seconds_per_step": 0.15962405738574534,
+    "run_seconds": 1099.3,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/gate_s1_p4_seed97/qnli/gate_s1_p4/v162798245600642a/seed97/attemptgate_s1_p4_seed97/execution_manifest.json"
+  },
+  {
+   "name": "gate_s1_p4_seed107",
+   "gpu": 7,
+   "seed": 107,
+   "arm": "gate_s1_p4",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 39091870,
+    "padded_tokens_all": 21710430,
+    "accuracy": 0.9311733479773019,
+    "loss": 0.19413032665175,
+    "wall_seconds": 1042.3870906801894,
+    "seconds_per_step": 0.15919167542458604,
+    "run_seconds": 1096.8,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/gate_s1_p4_seed107/qnli/gate_s1_p4/v72a451ec4b340e6a/seed107/attemptgate_s1_p4_seed107/execution_manifest.json"
+  },
+  {
+   "name": "gate_s1_p4_seed109",
+   "gpu": 1,
+   "seed": 109,
+   "arm": "gate_s1_p4",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 39140975,
+    "padded_tokens_all": 21727855,
+    "accuracy": 0.9236683141131247,
+    "loss": 0.19539447119771486,
+    "wall_seconds": 1044.7864380439278,
+    "seconds_per_step": 0.15955809988453387,
+    "run_seconds": 1099.9,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/gate_s1_p4_seed109/qnli/gate_s1_p4/ve1afda0037b32921/seed109/attemptgate_s1_p4_seed109/execution_manifest.json"
+  },
+  {
+   "name": "gate_s1_p4_seed113",
+   "gpu": 2,
+   "seed": 113,
+   "arm": "gate_s1_p4",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 39238071,
+    "padded_tokens_all": 21726327,
+    "accuracy": 0.9242174629324547,
+    "loss": 0.19269878959101502,
+    "wall_seconds": 1051.2576117310673,
+    "seconds_per_step": 0.16054636709393208,
+    "run_seconds": 1106.2,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/gate_s1_p4_seed113/qnli/gate_s1_p4/vb2330ae696f35aa6/seed113/attemptgate_s1_p4_seed113/execution_manifest.json"
+  },
+  {
+   "name": "control_uniform_p4_seed11",
+   "gpu": 0,
+   "seed": 11,
+   "arm": "control_uniform_p4",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 38947384,
+    "padded_tokens_all": 21735992,
+    "accuracy": 0.924400512538898,
+    "loss": 0.19719271235537578,
+    "wall_seconds": 1016.8610481219366,
+    "seconds_per_step": 0.155293379371096,
+    "run_seconds": 1072.0,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/control_uniform_p4_seed11/qnli/control_uniform_p4/vcb0ebbbcfa45ee96/seed11/attemptcontrol_uniform_p4_seed11/execution_manifest.json"
+  },
+  {
+   "name": "control_uniform_p4_seed13",
+   "gpu": 5,
+   "seed": 13,
+   "arm": "control_uniform_p4",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 39139868,
+    "padded_tokens_all": 21714204,
+    "accuracy": 0.9247666117517848,
+    "loss": 0.19207614548429341,
+    "wall_seconds": 1026.448461605003,
+    "seconds_per_step": 0.15675755369654903,
+    "run_seconds": 1080.1,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/control_uniform_p4_seed13/qnli/control_uniform_p4/v39a4eb10dab25a06/seed13/attemptcontrol_uniform_p4_seed13/execution_manifest.json"
+  },
+  {
+   "name": "control_uniform_p4_seed17",
+   "gpu": 6,
+   "seed": 17,
+   "arm": "control_uniform_p4",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 39145184,
+    "padded_tokens_all": 21691168,
+    "accuracy": 0.9231191652937946,
+    "loss": 0.19701811039532888,
+    "wall_seconds": 1029.7391458961647,
+    "seconds_per_step": 0.15726010169458837,
+    "run_seconds": 1082.9,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/control_uniform_p4_seed17/qnli/control_uniform_p4/ved0b572c5a1d5102/seed17/attemptcontrol_uniform_p4_seed17/execution_manifest.json"
+  },
+  {
+   "name": "control_uniform_p4_seed19",
+   "gpu": 3,
+   "seed": 19,
+   "arm": "control_uniform_p4",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 39000640,
+    "padded_tokens_all": 21704320,
+    "accuracy": 0.9280615046677649,
+    "loss": 0.18757245860517888,
+    "wall_seconds": 1036.1844876329415,
+    "seconds_per_step": 0.15824442389018653,
+    "run_seconds": 1093.0,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/control_uniform_p4_seed19/qnli/control_uniform_p4/v9ca89af31f3ce794/seed19/attemptcontrol_uniform_p4_seed19/execution_manifest.json"
+  },
+  {
+   "name": "control_uniform_p4_seed23",
+   "gpu": 4,
+   "seed": 23,
+   "arm": "control_uniform_p4",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 39134756,
+    "padded_tokens_all": 21732708,
+    "accuracy": 0.9254988101775581,
+    "loss": 0.1923058324575468,
+    "wall_seconds": 1038.998562105,
+    "seconds_per_step": 0.15867418480528406,
+    "run_seconds": 1094.4,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/control_uniform_p4_seed23/qnli/control_uniform_p4/v85b782ce0bf2e38d/seed23/attemptcontrol_uniform_p4_seed23/execution_manifest.json"
+  },
+  {
+   "name": "control_uniform_p4_seed29",
+   "gpu": 7,
+   "seed": 29,
+   "arm": "control_uniform_p4",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 39174746,
+    "padded_tokens_all": 21772954,
+    "accuracy": 0.9269632070291048,
+    "loss": 0.19320087950133194,
+    "wall_seconds": 1041.9956308989786,
+    "seconds_per_step": 0.15913189231810912,
+    "run_seconds": 1096.9,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/control_uniform_p4_seed29/qnli/control_uniform_p4/v04e2464ef6b48a2f/seed29/attemptcontrol_uniform_p4_seed29/execution_manifest.json"
+  },
+  {
+   "name": "control_uniform_p4_seed31",
+   "gpu": 1,
+   "seed": 31,
+   "arm": "control_uniform_p4",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 39095021,
+    "padded_tokens_all": 21749741,
+    "accuracy": 0.9273293062419916,
+    "loss": 0.18893875237591817,
+    "wall_seconds": 1038.293549011927,
+    "seconds_per_step": 0.15856651634268892,
+    "run_seconds": 1092.2,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/control_uniform_p4_seed31/qnli/control_uniform_p4/vf99c2f28c532b228/seed31/attemptcontrol_uniform_p4_seed31/execution_manifest.json"
+  },
+  {
+   "name": "control_uniform_p4_seed37",
+   "gpu": 2,
+   "seed": 37,
+   "arm": "control_uniform_p4",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 39151410,
+    "padded_tokens_all": 21764594,
+    "accuracy": 0.923851363719568,
+    "loss": 0.1944126584537296,
+    "wall_seconds": 1043.1481669959612,
+    "seconds_per_step": 0.15930790577213824,
+    "run_seconds": 1099.3,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/control_uniform_p4_seed37/qnli/control_uniform_p4/v2a789db9c9c90a39/seed37/attemptcontrol_uniform_p4_seed37/execution_manifest.json"
+  },
+  {
+   "name": "control_uniform_p4_seed41",
+   "gpu": 0,
+   "seed": 41,
+   "arm": "control_uniform_p4",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 39188308,
+    "padded_tokens_all": 21714324,
+    "accuracy": 0.9258649093904449,
+    "loss": 0.19309277887333887,
+    "wall_seconds": 1020.6603468130343,
+    "seconds_per_step": 0.155873602140048,
+    "run_seconds": 1076.1,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/control_uniform_p4_seed41/qnli/control_uniform_p4/vdbb4da707d7bae44/seed41/attemptcontrol_uniform_p4_seed41/execution_manifest.json"
+  },
+  {
+   "name": "control_uniform_p4_seed43",
+   "gpu": 5,
+   "seed": 43,
+   "arm": "control_uniform_p4",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 39076621,
+    "padded_tokens_all": 21769165,
+    "accuracy": 0.9247666117517848,
+    "loss": 0.1905094345268827,
+    "wall_seconds": 1024.2700659290422,
+    "seconds_per_step": 0.15642487262202842,
+    "run_seconds": 1079.8,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/control_uniform_p4_seed43/qnli/control_uniform_p4/v917ed1e274f87f73/seed43/attemptcontrol_uniform_p4_seed43/execution_manifest.json"
+  },
+  {
+   "name": "control_uniform_p4_seed47",
+   "gpu": 6,
+   "seed": 47,
+   "arm": "control_uniform_p4",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 39190598,
+    "padded_tokens_all": 21743622,
+    "accuracy": 0.9242174629324547,
+    "loss": 0.1986326923709463,
+    "wall_seconds": 1031.2719209960196,
+    "seconds_per_step": 0.15749418463592235,
+    "run_seconds": 1085.7,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/control_uniform_p4_seed47/qnli/control_uniform_p4/v5ad84af1c4cb51ac/seed47/attemptcontrol_uniform_p4_seed47/execution_manifest.json"
+  },
+  {
+   "name": "control_uniform_p4_seed53",
+   "gpu": 3,
+   "seed": 53,
+   "arm": "control_uniform_p4",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 39253381,
+    "padded_tokens_all": 21732613,
+    "accuracy": 0.9189090243455976,
+    "loss": 0.1991583583513372,
+    "wall_seconds": 1039.999124767026,
+    "seconds_per_step": 0.15882698912141507,
+    "run_seconds": 1096.0,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/control_uniform_p4_seed53/qnli/control_uniform_p4/v61150bf666590dc4/seed53/attemptcontrol_uniform_p4_seed53/execution_manifest.json"
+  },
+  {
+   "name": "control_uniform_p4_seed59",
+   "gpu": 4,
+   "seed": 59,
+   "arm": "control_uniform_p4",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 39274485,
+    "padded_tokens_all": 21786677,
+    "accuracy": 0.9225700164744646,
+    "loss": 0.1959542612245662,
+    "wall_seconds": 1043.8470132739749,
+    "seconds_per_step": 0.15941463244868279,
+    "run_seconds": 1098.7,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/control_uniform_p4_seed59/qnli/control_uniform_p4/v89291d557889474d/seed59/attemptcontrol_uniform_p4_seed59/execution_manifest.json"
+  },
+  {
+   "name": "control_uniform_p4_seed61",
+   "gpu": 7,
+   "seed": 61,
+   "arm": "control_uniform_p4",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 38917067,
+    "padded_tokens_all": 21717323,
+    "accuracy": 0.9254988101775581,
+    "loss": 0.1940789412561843,
+    "wall_seconds": 1034.3025382359046,
+    "seconds_per_step": 0.15795701561330247,
+    "run_seconds": 1088.9,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/control_uniform_p4_seed61/qnli/control_uniform_p4/v1807031109d1a440/seed61/attemptcontrol_uniform_p4_seed61/execution_manifest.json"
+  },
+  {
+   "name": "control_uniform_p4_seed67",
+   "gpu": 1,
+   "seed": 67,
+   "arm": "control_uniform_p4",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 39205892,
+    "padded_tokens_all": 21756292,
+    "accuracy": 0.9222039172615779,
+    "loss": 0.2002711204377893,
+    "wall_seconds": 1042.8535587720107,
+    "seconds_per_step": 0.15926291367929302,
+    "run_seconds": 1097.2,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/control_uniform_p4_seed67/qnli/control_uniform_p4/v85ed9a50ae1098e8/seed67/attemptcontrol_uniform_p4_seed67/execution_manifest.json"
+  },
+  {
+   "name": "control_uniform_p4_seed71",
+   "gpu": 2,
+   "seed": 71,
+   "arm": "control_uniform_p4",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 39186946,
+    "padded_tokens_all": 21733314,
+    "accuracy": 0.9265971078162182,
+    "loss": 0.19074018658811348,
+    "wall_seconds": 1045.6411755259614,
+    "seconds_per_step": 0.15968863401434963,
+    "run_seconds": 1099.0,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/control_uniform_p4_seed71/qnli/control_uniform_p4/v3782bd44dce1b5eb/seed71/attemptcontrol_uniform_p4_seed71/execution_manifest.json"
+  },
+  {
+   "name": "control_uniform_p4_seed73",
+   "gpu": 0,
+   "seed": 73,
+   "arm": "control_uniform_p4",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 39036173,
+    "padded_tokens_all": 21704461,
+    "accuracy": 0.9223869668680212,
+    "loss": 0.19676408405140733,
+    "wall_seconds": 1015.2497071728576,
+    "seconds_per_step": 0.15504729797997213,
+    "run_seconds": 1070.0,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/control_uniform_p4_seed73/qnli/control_uniform_p4/vadedf4cab32d02dd/seed73/attemptcontrol_uniform_p4_seed73/execution_manifest.json"
+  },
+  {
+   "name": "control_uniform_p4_seed79",
+   "gpu": 5,
+   "seed": 79,
+   "arm": "control_uniform_p4",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 39090475,
+    "padded_tokens_all": 21705963,
+    "accuracy": 0.9269632070291048,
+    "loss": 0.19367956183953053,
+    "wall_seconds": 1021.5682344480883,
+    "seconds_per_step": 0.15601225327551746,
+    "run_seconds": 1075.5,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/control_uniform_p4_seed79/qnli/control_uniform_p4/vc53b92dbdb1e928d/seed79/attemptcontrol_uniform_p4_seed79/execution_manifest.json"
+  },
+  {
+   "name": "control_uniform_p4_seed83",
+   "gpu": 6,
+   "seed": 83,
+   "arm": "control_uniform_p4",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 39182555,
+    "padded_tokens_all": 21771483,
+    "accuracy": 0.928610653487095,
+    "loss": 0.1918506540048478,
+    "wall_seconds": 1030.8711762479506,
+    "seconds_per_step": 0.15743298354428079,
+    "run_seconds": 1083.8,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/control_uniform_p4_seed83/qnli/control_uniform_p4/v7a9891bd6c73a62f/seed83/attemptcontrol_uniform_p4_seed83/execution_manifest.json"
+  },
+  {
+   "name": "control_uniform_p4_seed89",
+   "gpu": 3,
+   "seed": 89,
+   "arm": "control_uniform_p4",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 38889598,
+    "padded_tokens_all": 21691582,
+    "accuracy": 0.9260479589968882,
+    "loss": 0.1910486081712263,
+    "wall_seconds": 1034.1588195890654,
+    "seconds_per_step": 0.15793506713333313,
+    "run_seconds": 1090.5,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/control_uniform_p4_seed89/qnli/control_uniform_p4/vcd9a5fd27afdb5fc/seed89/attemptcontrol_uniform_p4_seed89/execution_manifest.json"
+  },
+  {
+   "name": "control_uniform_p4_seed97",
+   "gpu": 4,
+   "seed": 97,
+   "arm": "control_uniform_p4",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 39205493,
+    "padded_tokens_all": 21745333,
+    "accuracy": 0.9249496613582281,
+    "loss": 0.1966723180310359,
+    "wall_seconds": 1042.1187904621474,
+    "seconds_per_step": 0.1591507010479761,
+    "run_seconds": 1097.6,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/control_uniform_p4_seed97/qnli/control_uniform_p4/va151315272b04d5c/seed97/attemptcontrol_uniform_p4_seed97/execution_manifest.json"
+  },
+  {
+   "name": "control_uniform_p4_seed107",
+   "gpu": 7,
+   "seed": 107,
+   "arm": "control_uniform_p4",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 39069662,
+    "padded_tokens_all": 21710430,
+    "accuracy": 0.9276954054548783,
+    "loss": 0.19259161105113176,
+    "wall_seconds": 1036.3107651469763,
+    "seconds_per_step": 0.15826370878848142,
+    "run_seconds": 1091.4,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/control_uniform_p4_seed107/qnli/control_uniform_p4/vfb8bee97a210dbf2/seed107/attemptcontrol_uniform_p4_seed107/execution_manifest.json"
+  },
+  {
+   "name": "control_uniform_p4_seed109",
+   "gpu": 1,
+   "seed": 109,
+   "arm": "control_uniform_p4",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 39034351,
+    "padded_tokens_all": 21727855,
+    "accuracy": 0.9278784550613216,
+    "loss": 0.19538820461434322,
+    "wall_seconds": 1042.1942144909408,
+    "seconds_per_step": 0.15916221968401661,
+    "run_seconds": 1099.6,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/control_uniform_p4_seed109/qnli/control_uniform_p4/v28915829ef585901/seed109/attemptcontrol_uniform_p4_seed109/execution_manifest.json"
+  },
+  {
+   "name": "control_uniform_p4_seed113",
+   "gpu": 2,
+   "seed": 113,
+   "arm": "control_uniform_p4",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 39177143,
+    "padded_tokens_all": 21726327,
+    "accuracy": 0.9222039172615779,
+    "loss": 0.1928785347565395,
+    "wall_seconds": 1044.0700453789905,
+    "seconds_per_step": 0.15944869355207553,
+    "run_seconds": 1100.5,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/control_uniform_p4_seed113/qnli/control_uniform_p4/v4a84d59ed91b0f63/seed113/attemptcontrol_uniform_p4_seed113/execution_manifest.json"
+  },
+  {
+   "name": "gate_loss_p4_seed11",
+   "gpu": 0,
+   "seed": 11,
+   "arm": "gate_loss_p4",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 39023864,
+    "padded_tokens_all": 21735992,
+    "accuracy": 0.9260479589968882,
+    "loss": 0.1897679384748032,
+    "wall_seconds": 1017.414601694094,
+    "seconds_per_step": 0.1553779171799166,
+    "run_seconds": 1073.6,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/gate_loss_p4_seed11/qnli/gate_loss_p4/v47ca570fbdb9a62d/seed11/attemptgate_loss_p4_seed11/execution_manifest.json"
+  },
+  {
+   "name": "gate_loss_p4_seed13",
+   "gpu": 5,
+   "seed": 13,
+   "arm": "gate_loss_p4",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 39232604,
+    "padded_tokens_all": 21714204,
+    "accuracy": 0.9249496613582281,
+    "loss": 0.19293213915130975,
+    "wall_seconds": 1025.1851789231878,
+    "seconds_per_step": 0.156564627202686,
+    "run_seconds": 1078.8,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/gate_loss_p4_seed13/qnli/gate_loss_p4/v497a052a77b00275/seed13/attemptgate_loss_p4_seed13/execution_manifest.json"
+  },
+  {
+   "name": "gate_loss_p4_seed17",
+   "gpu": 6,
+   "seed": 17,
+   "arm": "gate_loss_p4",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 39008992,
+    "padded_tokens_all": 21691168,
+    "accuracy": 0.9245835621453414,
+    "loss": 0.19645504324771798,
+    "wall_seconds": 1026.8675922630355,
+    "seconds_per_step": 0.15682156265470915,
+    "run_seconds": 1081.0,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/gate_loss_p4_seed17/qnli/gate_loss_p4/v750fa0cfc8179ff1/seed17/attemptgate_loss_p4_seed17/execution_manifest.json"
+  },
+  {
+   "name": "gate_loss_p4_seed19",
+   "gpu": 3,
+   "seed": 19,
+   "arm": "gate_loss_p4",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 39034688,
+    "padded_tokens_all": 21704320,
+    "accuracy": 0.9267801574226615,
+    "loss": 0.18624280366119875,
+    "wall_seconds": 1035.532430257881,
+    "seconds_per_step": 0.15814484273944426,
+    "run_seconds": 1091.6,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/gate_loss_p4_seed19/qnli/gate_loss_p4/v699b1c79e9094bb6/seed19/attemptgate_loss_p4_seed19/execution_manifest.json"
+  },
+  {
+   "name": "gate_loss_p4_seed23",
+   "gpu": 7,
+   "seed": 23,
+   "arm": "gate_loss_p4",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 39064036,
+    "padded_tokens_all": 21732708,
+    "accuracy": 0.9293428519128684,
+    "loss": 0.18342687016373127,
+    "wall_seconds": 1039.2992144930176,
+    "seconds_per_step": 0.15872009995311814,
+    "run_seconds": 1094.2,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/gate_loss_p4_seed23/qnli/gate_loss_p4/v63cc80749fcb61de/seed23/attemptgate_loss_p4_seed23/execution_manifest.json"
+  },
+  {
+   "name": "gate_loss_p4_seed29",
+   "gpu": 4,
+   "seed": 29,
+   "arm": "gate_loss_p4",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 39186330,
+    "padded_tokens_all": 21772954,
+    "accuracy": 0.9276954054548783,
+    "loss": 0.19204709350888205,
+    "wall_seconds": 1037.3606601268984,
+    "seconds_per_step": 0.158424047056643,
+    "run_seconds": 1092.7,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/gate_loss_p4_seed29/qnli/gate_loss_p4/v356c52a4f126fff9/seed29/attemptgate_loss_p4_seed29/execution_manifest.json"
+  },
+  {
+   "name": "gate_loss_p4_seed31",
+   "gpu": 1,
+   "seed": 31,
+   "arm": "gate_loss_p4",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 39076013,
+    "padded_tokens_all": 21749741,
+    "accuracy": 0.928610653487095,
+    "loss": 0.18635750824489067,
+    "wall_seconds": 1041.0524322350975,
+    "seconds_per_step": 0.1589878485392635,
+    "run_seconds": 1094.4,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/gate_loss_p4_seed31/qnli/gate_loss_p4/vf33038f1870d2448/seed31/attemptgate_loss_p4_seed31/execution_manifest.json"
+  },
+  {
+   "name": "gate_loss_p4_seed37",
+   "gpu": 2,
+   "seed": 37,
+   "arm": "gate_loss_p4",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 39248242,
+    "padded_tokens_all": 21764594,
+    "accuracy": 0.9273293062419916,
+    "loss": 0.1897698312959631,
+    "wall_seconds": 1049.9827740560286,
+    "seconds_per_step": 0.16035167594013874,
+    "run_seconds": 1105.1,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/gate_loss_p4_seed37/qnli/gate_loss_p4/v4930213bedbfe62b/seed37/attemptgate_loss_p4_seed37/execution_manifest.json"
+  },
+  {
+   "name": "gate_loss_p4_seed41",
+   "gpu": 0,
+   "seed": 41,
+   "arm": "gate_loss_p4",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 39066580,
+    "padded_tokens_all": 21714324,
+    "accuracy": 0.9275123558484349,
+    "loss": 0.188900876188156,
+    "wall_seconds": 1017.6560988361016,
+    "seconds_per_step": 0.15541479823398008,
+    "run_seconds": 1072.2,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/gate_loss_p4_seed41/qnli/gate_loss_p4/v452fef50b3cd7e9e/seed41/attemptgate_loss_p4_seed41/execution_manifest.json"
+  },
+  {
+   "name": "gate_loss_p4_seed43",
+   "gpu": 5,
+   "seed": 43,
+   "arm": "gate_loss_p4",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 39213645,
+    "padded_tokens_all": 21769165,
+    "accuracy": 0.9234852645066813,
+    "loss": 0.19733297386798757,
+    "wall_seconds": 1024.7562209609896,
+    "seconds_per_step": 0.15649911743448222,
+    "run_seconds": 1078.2,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/gate_loss_p4_seed43/qnli/gate_loss_p4/vbbe7c9e7c9315995/seed43/attemptgate_loss_p4_seed43/execution_manifest.json"
+  },
+  {
+   "name": "gate_loss_p4_seed47",
+   "gpu": 6,
+   "seed": 47,
+   "arm": "gate_loss_p4",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 39144454,
+    "padded_tokens_all": 21743622,
+    "accuracy": 0.9262310086033315,
+    "loss": 0.19886864003584365,
+    "wall_seconds": 1030.484377286164,
+    "seconds_per_step": 0.15737391223062983,
+    "run_seconds": 1086.3,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/gate_loss_p4_seed47/qnli/gate_loss_p4/v4d952b89cf0011e4/seed47/attemptgate_loss_p4_seed47/execution_manifest.json"
+  },
+  {
+   "name": "gate_loss_p4_seed53",
+   "gpu": 3,
+   "seed": 53,
+   "arm": "gate_loss_p4",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 39057605,
+    "padded_tokens_all": 21732613,
+    "accuracy": 0.9254988101775581,
+    "loss": 0.19041019539005608,
+    "wall_seconds": 1032.8937992139254,
+    "seconds_per_step": 0.15774187526174793,
+    "run_seconds": 1087.8,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/gate_loss_p4_seed53/qnli/gate_loss_p4/v38be18117b07663d/seed53/attemptgate_loss_p4_seed53/execution_manifest.json"
+  },
+  {
+   "name": "gate_loss_p4_seed59",
+   "gpu": 7,
+   "seed": 59,
+   "arm": "gate_loss_p4",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 39276725,
+    "padded_tokens_all": 21786677,
+    "accuracy": 0.9214717188358045,
+    "loss": 0.1956223580463234,
+    "wall_seconds": 1047.4801930270623,
+    "seconds_per_step": 0.1599694858013229,
+    "run_seconds": 1102.5,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/gate_loss_p4_seed59/qnli/gate_loss_p4/v604f23d81def0d4b/seed59/attemptgate_loss_p4_seed59/execution_manifest.json"
+  },
+  {
+   "name": "gate_loss_p4_seed61",
+   "gpu": 4,
+   "seed": 61,
+   "arm": "gate_loss_p4",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 39158091,
+    "padded_tokens_all": 21717323,
+    "accuracy": 0.9273293062419916,
+    "loss": 0.19100742375110938,
+    "wall_seconds": 1037.5833291129675,
+    "seconds_per_step": 0.15845805270509583,
+    "run_seconds": 1092.6,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/gate_loss_p4_seed61/qnli/gate_loss_p4/vd2a8fc43b61636eb/seed61/attemptgate_loss_p4_seed61/execution_manifest.json"
+  },
+  {
+   "name": "gate_loss_p4_seed67",
+   "gpu": 1,
+   "seed": 67,
+   "arm": "gate_loss_p4",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 39139268,
+    "padded_tokens_all": 21756292,
+    "accuracy": 0.9276954054548783,
+    "loss": 0.18873948168126126,
+    "wall_seconds": 1045.1055266768672,
+    "seconds_per_step": 0.15960683058596017,
+    "run_seconds": 1100.8,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/gate_loss_p4_seed67/qnli/gate_loss_p4/v8f76475c71933a79/seed67/attemptgate_loss_p4_seed67/execution_manifest.json"
+  },
+  {
+   "name": "gate_loss_p4_seed71",
+   "gpu": 2,
+   "seed": 71,
+   "arm": "gate_loss_p4",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 39220226,
+    "padded_tokens_all": 21733314,
+    "accuracy": 0.9229361156873512,
+    "loss": 0.1933406210580676,
+    "wall_seconds": 1048.2150715999305,
+    "seconds_per_step": 0.16008171527182813,
+    "run_seconds": 1103.8,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/gate_loss_p4_seed71/qnli/gate_loss_p4/v04dee0348477cdc2/seed71/attemptgate_loss_p4_seed71/execution_manifest.json"
+  },
+  {
+   "name": "gate_loss_p4_seed73",
+   "gpu": 0,
+   "seed": 73,
+   "arm": "gate_loss_p4",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 39038477,
+    "padded_tokens_all": 21704461,
+    "accuracy": 0.9276954054548783,
+    "loss": 0.1909182490707644,
+    "wall_seconds": 1016.8807763119694,
+    "seconds_per_step": 0.15529639222846203,
+    "run_seconds": 1073.5,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/gate_loss_p4_seed73/qnli/gate_loss_p4/v554eff3b1cfe1857/seed73/attemptgate_loss_p4_seed73/execution_manifest.json"
+  },
+  {
+   "name": "gate_loss_p4_seed79",
+   "gpu": 5,
+   "seed": 79,
+   "arm": "gate_loss_p4",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 38816107,
+    "padded_tokens_all": 21705963,
+    "accuracy": 0.9271462566355483,
+    "loss": 0.19265026020770237,
+    "wall_seconds": 1017.1376846858766,
+    "seconds_per_step": 0.1553356268610074,
+    "run_seconds": 1070.7,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/gate_loss_p4_seed79/qnli/gate_loss_p4/vcb52f29f040ec390/seed79/attemptgate_loss_p4_seed79/execution_manifest.json"
+  },
+  {
+   "name": "gate_loss_p4_seed83",
+   "gpu": 6,
+   "seed": 83,
+   "arm": "gate_loss_p4",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 39178779,
+    "padded_tokens_all": 21771483,
+    "accuracy": 0.928610653487095,
+    "loss": 0.18760284562152799,
+    "wall_seconds": 1031.816450436134,
+    "seconds_per_step": 0.15757734429385062,
+    "run_seconds": 1087.0,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/gate_loss_p4_seed83/qnli/gate_loss_p4/vca398f0e02344e0d/seed83/attemptgate_loss_p4_seed83/execution_manifest.json"
+  },
+  {
+   "name": "gate_loss_p4_seed89",
+   "gpu": 3,
+   "seed": 89,
+   "arm": "gate_loss_p4",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 39152894,
+    "padded_tokens_all": 21691582,
+    "accuracy": 0.9253157605711148,
+    "loss": 0.18574607755246234,
+    "wall_seconds": 1034.990848039044,
+    "seconds_per_step": 0.15806213317639647,
+    "run_seconds": 1089.6,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/gate_loss_p4_seed89/qnli/gate_loss_p4/vc811e58c2a770904/seed89/attemptgate_loss_p4_seed89/execution_manifest.json"
+  },
+  {
+   "name": "gate_loss_p4_seed97",
+   "gpu": 4,
+   "seed": 97,
+   "arm": "gate_loss_p4",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 39169269,
+    "padded_tokens_all": 21745333,
+    "accuracy": 0.9253157605711148,
+    "loss": 0.19452152734664296,
+    "wall_seconds": 1038.3436505810823,
+    "seconds_per_step": 0.1585741677735312,
+    "run_seconds": 1092.3,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/gate_loss_p4_seed97/qnli/gate_loss_p4/v926ff7bfc7ddaa9b/seed97/attemptgate_loss_p4_seed97/execution_manifest.json"
+  },
+  {
+   "name": "gate_loss_p4_seed107",
+   "gpu": 7,
+   "seed": 107,
+   "arm": "gate_loss_p4",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 39020638,
+    "padded_tokens_all": 21710430,
+    "accuracy": 0.9287937030935384,
+    "loss": 0.1949037307624129,
+    "wall_seconds": 1039.371051731985,
+    "seconds_per_step": 0.1587310708204009,
+    "run_seconds": 1096.5,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/gate_loss_p4_seed107/qnli/gate_loss_p4/v562740e34ba77d2d/seed107/attemptgate_loss_p4_seed107/execution_manifest.json"
+  },
+  {
+   "name": "gate_loss_p4_seed109",
+   "gpu": 1,
+   "seed": 109,
+   "arm": "gate_loss_p4",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 39074287,
+    "padded_tokens_all": 21727855,
+    "accuracy": 0.9276954054548783,
+    "loss": 0.19523867827270922,
+    "wall_seconds": 1041.516420318978,
+    "seconds_per_step": 0.1590587080511573,
+    "run_seconds": 1096.9,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/gate_loss_p4_seed109/qnli/gate_loss_p4/vf49494283b0c57e4/seed109/attemptgate_loss_p4_seed109/execution_manifest.json"
+  },
+  {
+   "name": "gate_loss_p4_seed113",
+   "gpu": 2,
+   "seed": 113,
+   "arm": "gate_loss_p4",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 39126135,
+    "padded_tokens_all": 21726327,
+    "accuracy": 0.9273293062419916,
+    "loss": 0.19117167733341003,
+    "wall_seconds": 1045.7679240489379,
+    "seconds_per_step": 0.15970799084437048,
+    "run_seconds": 1101.0,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/gate_loss_p4_seed113/qnli/gate_loss_p4/v681b1f429ece6f3e/seed113/attemptgate_loss_p4_seed113/execution_manifest.json"
+  },
+  {
+   "name": "gate_s1inv_p4_seed11",
+   "gpu": 0,
+   "seed": 11,
+   "arm": "gate_s1inv_p4",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 38901560,
+    "padded_tokens_all": 21735992,
+    "accuracy": 0.9254988101775581,
+    "loss": 0.20042679713210104,
+    "wall_seconds": 1011.0373110349756,
+    "seconds_per_step": 0.15440398763515203,
+    "run_seconds": 1065.3,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/gate_s1inv_p4_seed11/qnli/gate_s1inv_p4/v1f78704151635abb/seed11/attemptgate_s1inv_p4_seed11/execution_manifest.json"
+  },
+  {
+   "name": "gate_s1inv_p4_seed13",
+   "gpu": 5,
+   "seed": 13,
+   "arm": "gate_s1inv_p4",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 39172956,
+    "padded_tokens_all": 21714204,
+    "accuracy": 0.9183598755262676,
+    "loss": 0.20768361189918336,
+    "wall_seconds": 1028.3559617900755,
+    "seconds_per_step": 0.157048864048576,
+    "run_seconds": 1082.8,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/gate_s1inv_p4_seed13/qnli/gate_s1inv_p4/v613abd4efd28eec0/seed13/attemptgate_s1inv_p4_seed13/execution_manifest.json"
+  },
+  {
+   "name": "gate_s1inv_p4_seed17",
+   "gpu": 6,
+   "seed": 17,
+   "arm": "gate_s1inv_p4",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 38978016,
+    "padded_tokens_all": 21691168,
+    "accuracy": 0.9231191652937946,
+    "loss": 0.20311793897716243,
+    "wall_seconds": 1028.9415213169996,
+    "seconds_per_step": 0.15713828975519237,
+    "run_seconds": 1083.6,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/gate_s1inv_p4_seed17/qnli/gate_s1inv_p4/vd599515b94ff79c7/seed17/attemptgate_s1inv_p4_seed17/execution_manifest.json"
+  },
+  {
+   "name": "gate_s1inv_p4_seed19",
+   "gpu": 3,
+   "seed": 19,
+   "arm": "gate_s1inv_p4",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 39083264,
+    "padded_tokens_all": 21704320,
+    "accuracy": 0.9225700164744646,
+    "loss": 0.20026788441728546,
+    "wall_seconds": 1035.7964528140146,
+    "seconds_per_step": 0.15818516383842618,
+    "run_seconds": 1090.5,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/gate_s1inv_p4_seed19/qnli/gate_s1inv_p4/vacc56c3d2edaa16d/seed19/attemptgate_s1inv_p4_seed19/execution_manifest.json"
+  },
+  {
+   "name": "gate_s1inv_p4_seed23",
+   "gpu": 4,
+   "seed": 23,
+   "arm": "gate_s1inv_p4",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 39113124,
+    "padded_tokens_all": 21732708,
+    "accuracy": 0.924400512538898,
+    "loss": 0.19737405254795898,
+    "wall_seconds": 1038.1242308048531,
+    "seconds_per_step": 0.1585406583391651,
+    "run_seconds": 1093.1,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/gate_s1inv_p4_seed23/qnli/gate_s1inv_p4/v6b25e78e9818bcd9/seed23/attemptgate_s1inv_p4_seed23/execution_manifest.json"
+  },
+  {
+   "name": "gate_s1inv_p4_seed29",
+   "gpu": 7,
+   "seed": 29,
+   "arm": "gate_s1inv_p4",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 39292506,
+    "padded_tokens_all": 21772954,
+    "accuracy": 0.9209225700164745,
+    "loss": 0.20461449503309448,
+    "wall_seconds": 1048.266903243959,
+    "seconds_per_step": 0.16008963091691492,
+    "run_seconds": 1104.4,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/gate_s1inv_p4_seed29/qnli/gate_s1inv_p4/v960c995bb440dd9d/seed29/attemptgate_s1inv_p4_seed29/execution_manifest.json"
+  },
+  {
+   "name": "gate_s1inv_p4_seed31",
+   "gpu": 1,
+   "seed": 31,
+   "arm": "gate_s1inv_p4",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 39174765,
+    "padded_tokens_all": 21749741,
+    "accuracy": 0.9245835621453414,
+    "loss": 0.20074900426686562,
+    "wall_seconds": 1045.7043258198537,
+    "seconds_per_step": 0.15969827822538998,
+    "run_seconds": 1100.9,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/gate_s1inv_p4_seed31/qnli/gate_s1inv_p4/v2aa27e78f79a89a5/seed31/attemptgate_s1inv_p4_seed31/execution_manifest.json"
+  },
+  {
+   "name": "gate_s1inv_p4_seed37",
+   "gpu": 2,
+   "seed": 37,
+   "arm": "gate_s1inv_p4",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 39265394,
+    "padded_tokens_all": 21764594,
+    "accuracy": 0.9214717188358045,
+    "loss": 0.20089446954973317,
+    "wall_seconds": 1050.9905312929768,
+    "seconds_per_step": 0.16050557900014917,
+    "run_seconds": 1105.8,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/gate_s1inv_p4_seed37/qnli/gate_s1inv_p4/v0fb4510a8298c1ac/seed37/attemptgate_s1inv_p4_seed37/execution_manifest.json"
+  },
+  {
+   "name": "gate_s1inv_p4_seed41",
+   "gpu": 0,
+   "seed": 41,
+   "arm": "gate_s1inv_p4",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 38971476,
+    "padded_tokens_all": 21714324,
+    "accuracy": 0.9200073219842577,
+    "loss": 0.2024968051166297,
+    "wall_seconds": 1013.7239260380156,
+    "seconds_per_step": 0.15481428314569573,
+    "run_seconds": 1070.1,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/gate_s1inv_p4_seed41/qnli/gate_s1inv_p4/vbbd7b2535e524b00/seed41/attemptgate_s1inv_p4_seed41/execution_manifest.json"
+  },
+  {
+   "name": "gate_s1inv_p4_seed43",
+   "gpu": 5,
+   "seed": 43,
+   "arm": "gate_s1inv_p4",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 39175437,
+    "padded_tokens_all": 21769165,
+    "accuracy": 0.9218378180486912,
+    "loss": 0.20631672919025662,
+    "wall_seconds": 1025.6604888779111,
+    "seconds_per_step": 0.15663721577243603,
+    "run_seconds": 1080.2,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/gate_s1inv_p4_seed43/qnli/gate_s1inv_p4/vd8e25bc08d8dae7b/seed43/attemptgate_s1inv_p4_seed43/execution_manifest.json"
+  },
+  {
+   "name": "gate_s1inv_p4_seed47",
+   "gpu": 6,
+   "seed": 47,
+   "arm": "gate_s1inv_p4",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 39011526,
+    "padded_tokens_all": 21743622,
+    "accuracy": 0.918542925132711,
+    "loss": 0.2085942605869381,
+    "wall_seconds": 1026.5861393709201,
+    "seconds_per_step": 0.1567785796229261,
+    "run_seconds": 1082.0,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/gate_s1inv_p4_seed47/qnli/gate_s1inv_p4/v3cb6e56eef5c4264/seed47/attemptgate_s1inv_p4_seed47/execution_manifest.json"
+  },
+  {
+   "name": "gate_s1inv_p4_seed53",
+   "gpu": 3,
+   "seed": 53,
+   "arm": "gate_s1inv_p4",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 39143429,
+    "padded_tokens_all": 21732613,
+    "accuracy": 0.9209225700164745,
+    "loss": 0.20697812465451346,
+    "wall_seconds": 1036.7348902609665,
+    "seconds_per_step": 0.15832848049190082,
+    "run_seconds": 1092.6,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/gate_s1inv_p4_seed53/qnli/gate_s1inv_p4/v4fab6c977a63de97/seed53/attemptgate_s1inv_p4_seed53/execution_manifest.json"
+  },
+  {
+   "name": "gate_s1inv_p4_seed59",
+   "gpu": 4,
+   "seed": 59,
+   "arm": "gate_s1inv_p4",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 39188789,
+    "padded_tokens_all": 21786677,
+    "accuracy": 0.9229361156873512,
+    "loss": 0.20060208793330625,
+    "wall_seconds": 1041.7451192219742,
+    "seconds_per_step": 0.15909363457879874,
+    "run_seconds": 1095.8,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/gate_s1inv_p4_seed59/qnli/gate_s1inv_p4/v7b63dd232d2ad039/seed59/attemptgate_s1inv_p4_seed59/execution_manifest.json"
+  },
+  {
+   "name": "gate_s1inv_p4_seed61",
+   "gpu": 7,
+   "seed": 61,
+   "arm": "gate_s1inv_p4",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 38959371,
+    "padded_tokens_all": 21717323,
+    "accuracy": 0.9245835621453414,
+    "loss": 0.19564724383654447,
+    "wall_seconds": 1037.801948984852,
+    "seconds_per_step": 0.15849143997936044,
+    "run_seconds": 1093.1,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/gate_s1inv_p4_seed61/qnli/gate_s1inv_p4/vede9882958d59670/seed61/attemptgate_s1inv_p4_seed61/execution_manifest.json"
+  },
+  {
+   "name": "gate_s1inv_p4_seed67",
+   "gpu": 1,
+   "seed": 67,
+   "arm": "gate_s1inv_p4",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 39171396,
+    "padded_tokens_all": 21756292,
+    "accuracy": 0.9203734211971444,
+    "loss": 0.20304111603108077,
+    "wall_seconds": 1042.6249284709338,
+    "seconds_per_step": 0.15922799762842604,
+    "run_seconds": 1096.9,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/gate_s1inv_p4_seed67/qnli/gate_s1inv_p4/v1e1035b3b77806d2/seed67/attemptgate_s1inv_p4_seed67/execution_manifest.json"
+  },
+  {
+   "name": "gate_s1inv_p4_seed71",
+   "gpu": 2,
+   "seed": 71,
+   "arm": "gate_s1inv_p4",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 38983170,
+    "padded_tokens_all": 21733314,
+    "accuracy": 0.9247666117517848,
+    "loss": 0.19682369081284043,
+    "wall_seconds": 1041.0187466980424,
+    "seconds_per_step": 0.15898270413836932,
+    "run_seconds": 1096.4,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/gate_s1inv_p4_seed71/qnli/gate_s1inv_p4/ve5817e81bb3c15a5/seed71/attemptgate_s1inv_p4_seed71/execution_manifest.json"
+  },
+  {
+   "name": "gate_s1inv_p4_seed73",
+   "gpu": 0,
+   "seed": 73,
+   "arm": "gate_s1inv_p4",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 39013389,
+    "padded_tokens_all": 21704461,
+    "accuracy": 0.9225700164744646,
+    "loss": 0.19950140289568147,
+    "wall_seconds": 1016.5849926050287,
+    "seconds_per_step": 0.15525122061775026,
+    "run_seconds": 1071.9,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/gate_s1inv_p4_seed73/qnli/gate_s1inv_p4/ved56b0383a6c60bb/seed73/attemptgate_s1inv_p4_seed73/execution_manifest.json"
+  },
+  {
+   "name": "gate_s1inv_p4_seed79",
+   "gpu": 5,
+   "seed": 79,
+   "arm": "gate_s1inv_p4",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 39160939,
+    "padded_tokens_all": 21705963,
+    "accuracy": 0.9218378180486912,
+    "loss": 0.20454263392547406,
+    "wall_seconds": 1027.7844338470604,
+    "seconds_per_step": 0.15696158122282536,
+    "run_seconds": 1082.2,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/gate_s1inv_p4_seed79/qnli/gate_s1inv_p4/v8e005f3380b1f94b/seed79/attemptgate_s1inv_p4_seed79/execution_manifest.json"
+  },
+  {
+   "name": "gate_s1inv_p4_seed83",
+   "gpu": 6,
+   "seed": 83,
+   "arm": "gate_s1inv_p4",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 39064027,
+    "padded_tokens_all": 21771483,
+    "accuracy": 0.9223869668680212,
+    "loss": 0.19906530901448707,
+    "wall_seconds": 1030.3149763250258,
+    "seconds_per_step": 0.15734804158903876,
+    "run_seconds": 1085.8,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/gate_s1inv_p4_seed83/qnli/gate_s1inv_p4/v95c4e23f4ca8086f/seed83/attemptgate_s1inv_p4_seed83/execution_manifest.json"
+  },
+  {
+   "name": "gate_s1inv_p4_seed89",
+   "gpu": 3,
+   "seed": 89,
+   "arm": "gate_s1inv_p4",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 39065918,
+    "padded_tokens_all": 21691582,
+    "accuracy": 0.9258649093904449,
+    "loss": 0.20592097642110552,
+    "wall_seconds": 1034.9701528190635,
+    "seconds_per_step": 0.15805897263577634,
+    "run_seconds": 1089.0,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/gate_s1inv_p4_seed89/qnli/gate_s1inv_p4/v244e13f47cf24c86/seed89/attemptgate_s1inv_p4_seed89/execution_manifest.json"
+  },
+  {
+   "name": "gate_s1inv_p4_seed97",
+   "gpu": 4,
+   "seed": 97,
+   "arm": "gate_s1inv_p4",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 39227573,
+    "padded_tokens_all": 21745333,
+    "accuracy": 0.9225700164744646,
+    "loss": 0.20269412586218966,
+    "wall_seconds": 1041.0573804359883,
+    "seconds_per_step": 0.15898860422052358,
+    "run_seconds": 1095.1,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/gate_s1inv_p4_seed97/qnli/gate_s1inv_p4/va158685e57f21f33/seed97/attemptgate_s1inv_p4_seed97/execution_manifest.json"
+  },
+  {
+   "name": "gate_s1inv_p4_seed107",
+   "gpu": 7,
+   "seed": 107,
+   "arm": "gate_s1inv_p4",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 39031582,
+    "padded_tokens_all": 21710430,
+    "accuracy": 0.9223869668680212,
+    "loss": 0.2054350925150883,
+    "wall_seconds": 1041.1203946280293,
+    "seconds_per_step": 0.1589982276463087,
+    "run_seconds": 1096.1,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/gate_s1inv_p4_seed107/qnli/gate_s1inv_p4/vd2d6100e5556d352/seed107/attemptgate_s1inv_p4_seed107/execution_manifest.json"
+  },
+  {
+   "name": "gate_s1inv_p4_seed109",
+   "gpu": 1,
+   "seed": 109,
+   "arm": "gate_s1inv_p4",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 39034223,
+    "padded_tokens_all": 21727855,
+    "accuracy": 0.9216547684422478,
+    "loss": 0.2009807126809668,
+    "wall_seconds": 1037.97068247688,
+    "seconds_per_step": 0.15851720868614538,
+    "run_seconds": 1092.4,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/gate_s1inv_p4_seed109/qnli/gate_s1inv_p4/v2c46edf43b8824a7/seed109/attemptgate_s1inv_p4_seed109/execution_manifest.json"
+  },
+  {
+   "name": "gate_s1inv_p4_seed113",
+   "gpu": 2,
+   "seed": 113,
+   "arm": "gate_s1inv_p4",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 39255927,
+    "padded_tokens_all": 21726327,
+    "accuracy": 0.9198242723778144,
+    "loss": 0.2065716089454737,
+    "wall_seconds": 1049.2849029400386,
+    "seconds_per_step": 0.1602450981887658,
+    "run_seconds": 1104.6,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/gate_s1inv_p4_seed113/qnli/gate_s1inv_p4/vcc8fc793073b9222/seed113/attemptgate_s1inv_p4_seed113/execution_manifest.json"
+  },
+  {
+   "name": "gate_s1_p1_seed11",
+   "gpu": 0,
+   "seed": 11,
+   "arm": "gate_s1_p1",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 39151480,
+    "padded_tokens_all": 21735992,
+    "accuracy": 0.9234852645066813,
+    "loss": 0.19406933855567465,
+    "wall_seconds": 1022.1602619548794,
+    "seconds_per_step": 0.15610266676158818,
+    "run_seconds": 1076.2,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/gate_s1_p1_seed11/qnli/gate_s1_p1/vbecbf32b244a5db9/seed11/attemptgate_s1_p1_seed11/execution_manifest.json"
+  },
+  {
+   "name": "gate_s1_p1_seed13",
+   "gpu": 5,
+   "seed": 13,
+   "arm": "gate_s1_p1",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 39106032,
+    "padded_tokens_all": 21714204,
+    "accuracy": 0.9229361156873512,
+    "loss": 0.19593221049005025,
+    "wall_seconds": 1023.1546730501577,
+    "seconds_per_step": 0.15625453162036618,
+    "run_seconds": 1078.2,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/gate_s1_p1_seed13/qnli/gate_s1_p1/v93e7aac933ded58a/seed13/attemptgate_s1_p1_seed13/execution_manifest.json"
+  },
+  {
+   "name": "gate_s1_p1_seed17",
+   "gpu": 6,
+   "seed": 17,
+   "arm": "gate_s1_p1",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 39062368,
+    "padded_tokens_all": 21691168,
+    "accuracy": 0.9253157605711148,
+    "loss": 0.19358573313076244,
+    "wall_seconds": 1030.557924513938,
+    "seconds_per_step": 0.15738514424464536,
+    "run_seconds": 1084.5,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/gate_s1_p1_seed17/qnli/gate_s1_p1/v810c3186922ef029/seed17/attemptgate_s1_p1_seed17/execution_manifest.json"
+  },
+  {
+   "name": "gate_s1_p1_seed19",
+   "gpu": 3,
+   "seed": 19,
+   "arm": "gate_s1_p1",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 39121152,
+    "padded_tokens_all": 21704320,
+    "accuracy": 0.9297089511257551,
+    "loss": 0.18170485337171585,
+    "wall_seconds": 1039.9524548130576,
+    "seconds_per_step": 0.15881986176130994,
+    "run_seconds": 1095.3,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/gate_s1_p1_seed19/qnli/gate_s1_p1/vde44df2b5c91a13e/seed19/attemptgate_s1_p1_seed19/execution_manifest.json"
+  },
+  {
+   "name": "gate_s1_p1_seed23",
+   "gpu": 4,
+   "seed": 23,
+   "arm": "gate_s1_p1",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 39157668,
+    "padded_tokens_all": 21732708,
+    "accuracy": 0.9276954054548783,
+    "loss": 0.19139450625384355,
+    "wall_seconds": 1038.198264609091,
+    "seconds_per_step": 0.15855196466235355,
+    "run_seconds": 1092.7,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/gate_s1_p1_seed23/qnli/gate_s1_p1/v61773165cebc6587/seed23/attemptgate_s1_p1_seed23/execution_manifest.json"
+  },
+  {
+   "name": "gate_s1_p1_seed29",
+   "gpu": 7,
+   "seed": 29,
+   "arm": "gate_s1_p1",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 39150392,
+    "padded_tokens_all": 21772954,
+    "accuracy": 0.9256818597840014,
+    "loss": 0.19427496365590474,
+    "wall_seconds": 1045.2823825459927,
+    "seconds_per_step": 0.15963383972907647,
+    "run_seconds": 1100.6,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/gate_s1_p1_seed29/qnli/gate_s1_p1/v80d972a83337a110/seed29/attemptgate_s1_p1_seed29/execution_manifest.json"
+  },
+  {
+   "name": "gate_s1_p1_seed31",
+   "gpu": 1,
+   "seed": 31,
+   "arm": "gate_s1_p1",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 39196589,
+    "padded_tokens_all": 21749741,
+    "accuracy": 0.9304411495515285,
+    "loss": 0.18611781307024416,
+    "wall_seconds": 1042.5172171508893,
+    "seconds_per_step": 0.15921154812933558,
+    "run_seconds": 1096.2,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/gate_s1_p1_seed31/qnli/gate_s1_p1/v60e2b749a467b22a/seed31/attemptgate_s1_p1_seed31/execution_manifest.json"
+  },
+  {
+   "name": "gate_s1_p1_seed37",
+   "gpu": 2,
+   "seed": 37,
+   "arm": "gate_s1_p1",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 39205170,
+    "padded_tokens_all": 21764594,
+    "accuracy": 0.9287937030935384,
+    "loss": 0.1853405569371299,
+    "wall_seconds": 1051.1166390620638,
+    "seconds_per_step": 0.16052483797526937,
+    "run_seconds": 1105.9,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/gate_s1_p1_seed37/qnli/gate_s1_p1/v101f9edcbdf26411/seed37/attemptgate_s1_p1_seed37/execution_manifest.json"
+  },
+  {
+   "name": "gate_s1_p1_seed41",
+   "gpu": 0,
+   "seed": 41,
+   "arm": "gate_s1_p1",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 39159380,
+    "padded_tokens_all": 21714324,
+    "accuracy": 0.9284276038806517,
+    "loss": 0.1865174608059949,
+    "wall_seconds": 1025.111835597083,
+    "seconds_per_step": 0.1565534263282045,
+    "run_seconds": 1079.7,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/gate_s1_p1_seed41/qnli/gate_s1_p1/vf5f375cb9a03e80e/seed41/attemptgate_s1_p1_seed41/execution_manifest.json"
+  },
+  {
+   "name": "gate_s1_p1_seed43",
+   "gpu": 5,
+   "seed": 43,
+   "arm": "gate_s1_p1",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 39143629,
+    "padded_tokens_all": 21769165,
+    "accuracy": 0.9308072487644151,
+    "loss": 0.18911691348499896,
+    "wall_seconds": 1025.4264499510173,
+    "seconds_per_step": 0.15660147372495684,
+    "run_seconds": 1080.8,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/gate_s1_p1_seed43/qnli/gate_s1_p1/v86d01b7471eb9101/seed43/attemptgate_s1_p1_seed43/execution_manifest.json"
+  },
+  {
+   "name": "gate_s1_p1_seed47",
+   "gpu": 6,
+   "seed": 47,
+   "arm": "gate_s1_p1",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 39219398,
+    "padded_tokens_all": 21743622,
+    "accuracy": 0.9269632070291048,
+    "loss": 0.1974255602350607,
+    "wall_seconds": 1031.81513322494,
+    "seconds_per_step": 0.15757714313148136,
+    "run_seconds": 1087.7,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/gate_s1_p1_seed47/qnli/gate_s1_p1/v3e22e5bad52e5588/seed47/attemptgate_s1_p1_seed47/execution_manifest.json"
+  },
+  {
+   "name": "gate_s1_p1_seed53",
+   "gpu": 3,
+   "seed": 53,
+   "arm": "gate_s1_p1",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 39170629,
+    "padded_tokens_all": 21732613,
+    "accuracy": 0.9253157605711148,
+    "loss": 0.1901323413829238,
+    "wall_seconds": 1041.452939572977,
+    "seconds_per_step": 0.1590490133740038,
+    "run_seconds": 1096.3,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/gate_s1_p1_seed53/qnli/gate_s1_p1/v942a65a38b425076/seed53/attemptgate_s1_p1_seed53/execution_manifest.json"
+  },
+  {
+   "name": "gate_s1_p1_seed59",
+   "gpu": 4,
+   "seed": 59,
+   "arm": "gate_s1_p1",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 39239477,
+    "padded_tokens_all": 21786677,
+    "accuracy": 0.923851363719568,
+    "loss": 0.192493569893473,
+    "wall_seconds": 1040.477786110947,
+    "seconds_per_step": 0.15890008950991857,
+    "run_seconds": 1094.6,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/gate_s1_p1_seed59/qnli/gate_s1_p1/va87b7f4f0b838adf/seed59/attemptgate_s1_p1_seed59/execution_manifest.json"
+  },
+  {
+   "name": "gate_s1_p1_seed61",
+   "gpu": 7,
+   "seed": 61,
+   "arm": "gate_s1_p1",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 39125977,
+    "padded_tokens_all": 21717323,
+    "accuracy": 0.9260479589968882,
+    "loss": 0.18970497980040113,
+    "wall_seconds": 1045.3926040690858,
+    "seconds_per_step": 0.15965067258232832,
+    "run_seconds": 1101.7,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/gate_s1_p1_seed61/qnli/gate_s1_p1/v29fcb3afe7db8114/seed61/attemptgate_s1_p1_seed61/execution_manifest.json"
+  },
+  {
+   "name": "gate_s1_p1_seed67",
+   "gpu": 1,
+   "seed": 67,
+   "arm": "gate_s1_p1",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 39273836,
+    "padded_tokens_all": 21756292,
+    "accuracy": 0.9251327109646714,
+    "loss": 0.18812333973973264,
+    "wall_seconds": 1049.2962434720248,
+    "seconds_per_step": 0.1602468300965218,
+    "run_seconds": 1106.0,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/gate_s1_p1_seed67/qnli/gate_s1_p1/v3e3c245ebbbcad81/seed67/attemptgate_s1_p1_seed67/execution_manifest.json"
+  },
+  {
+   "name": "gate_s1_p1_seed71",
+   "gpu": 2,
+   "seed": 71,
+   "arm": "gate_s1_p1",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 39234306,
+    "padded_tokens_all": 21733314,
+    "accuracy": 0.9245835621453414,
+    "loss": 0.1926475013816791,
+    "wall_seconds": 1047.5734852370806,
+    "seconds_per_step": 0.15998373323718396,
+    "run_seconds": 1101.1,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/gate_s1_p1_seed71/qnli/gate_s1_p1/v35d9b49651e28ffd/seed71/attemptgate_s1_p1_seed71/execution_manifest.json"
+  },
+  {
+   "name": "gate_s1_p1_seed73",
+   "gpu": 0,
+   "seed": 73,
+   "arm": "gate_s1_p1",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 39158811,
+    "padded_tokens_all": 21704461,
+    "accuracy": 0.9264140582097748,
+    "loss": 0.1949876504526587,
+    "wall_seconds": 1020.0365650090389,
+    "seconds_per_step": 0.1557783391889186,
+    "run_seconds": 1076.6,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/gate_s1_p1_seed73/qnli/gate_s1_p1/v2e002b8cd9aed38e/seed73/attemptgate_s1_p1_seed73/execution_manifest.json"
+  },
+  {
+   "name": "gate_s1_p1_seed79",
+   "gpu": 5,
+   "seed": 79,
+   "arm": "gate_s1_p1",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 39010937,
+    "padded_tokens_all": 21705963,
+    "accuracy": 0.9298920007321985,
+    "loss": 0.18627222926215595,
+    "wall_seconds": 1021.0760572419968,
+    "seconds_per_step": 0.15593708876634038,
+    "run_seconds": 1074.7,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/gate_s1_p1_seed79/qnli/gate_s1_p1/v60f744ff0cfae94a/seed79/attemptgate_s1_p1_seed79/execution_manifest.json"
+  },
+  {
+   "name": "gate_s1_p1_seed83",
+   "gpu": 6,
+   "seed": 83,
+   "arm": "gate_s1_p1",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 39311901,
+    "padded_tokens_all": 21771483,
+    "accuracy": 0.9256818597840014,
+    "loss": 0.19438559547374915,
+    "wall_seconds": 1036.3277752590366,
+    "seconds_per_step": 0.15826630654536294,
+    "run_seconds": 1091.0,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/gate_s1_p1_seed83/qnli/gate_s1_p1/v101680ba28e22df6/seed83/attemptgate_s1_p1_seed83/execution_manifest.json"
+  },
+  {
+   "name": "gate_s1_p1_seed89",
+   "gpu": 3,
+   "seed": 89,
+   "arm": "gate_s1_p1",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 39123106,
+    "padded_tokens_all": 21691582,
+    "accuracy": 0.9264140582097748,
+    "loss": 0.18753180925212848,
+    "wall_seconds": 1040.1749644579832,
+    "seconds_per_step": 0.15885384307544032,
+    "run_seconds": 1096.0,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/gate_s1_p1_seed89/qnli/gate_s1_p1/vf63805b26f5ceec1/seed89/attemptgate_s1_p1_seed89/execution_manifest.json"
+  },
+  {
+   "name": "gate_s1_p1_seed97",
+   "gpu": 4,
+   "seed": 97,
+   "arm": "gate_s1_p1",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 39186401,
+    "padded_tokens_all": 21745333,
+    "accuracy": 0.9262310086033315,
+    "loss": 0.1959270812992471,
+    "wall_seconds": 1039.655757182045,
+    "seconds_per_step": 0.1587745505775878,
+    "run_seconds": 1094.4,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/gate_s1_p1_seed97/qnli/gate_s1_p1/ve078037d24c96c37/seed97/attemptgate_s1_p1_seed97/execution_manifest.json"
+  },
+  {
+   "name": "gate_s1_p1_seed107",
+   "gpu": 7,
+   "seed": 107,
+   "arm": "gate_s1_p1",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 39058334,
+    "padded_tokens_all": 21710430,
+    "accuracy": 0.9309902983708584,
+    "loss": 0.18729661473550574,
+    "wall_seconds": 1044.186146782944,
+    "seconds_per_step": 0.15946642437124983,
+    "run_seconds": 1099.4,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/gate_s1_p1_seed107/qnli/gate_s1_p1/veac290b0f4049753/seed107/attemptgate_s1_p1_seed107/execution_manifest.json"
+  },
+  {
+   "name": "gate_s1_p1_seed109",
+   "gpu": 1,
+   "seed": 109,
+   "arm": "gate_s1_p1",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 39131055,
+    "padded_tokens_all": 21727855,
+    "accuracy": 0.9251327109646714,
+    "loss": 0.19103752051804193,
+    "wall_seconds": 1039.9398802048527,
+    "seconds_per_step": 0.15881794138742406,
+    "run_seconds": 1094.5,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/gate_s1_p1_seed109/qnli/gate_s1_p1/va0edb911e16c9b06/seed109/attemptgate_s1_p1_seed109/execution_manifest.json"
+  },
+  {
+   "name": "gate_s1_p1_seed113",
+   "gpu": 2,
+   "seed": 113,
+   "arm": "gate_s1_p1",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 39095327,
+    "padded_tokens_all": 21726327,
+    "accuracy": 0.9269632070291048,
+    "loss": 0.18745043275340145,
+    "wall_seconds": 1046.6109295180067,
+    "seconds_per_step": 0.15983673328008655,
+    "run_seconds": 1101.7,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/gate_s1_p1_seed113/qnli/gate_s1_p1/v3102ddec64b2433c/seed113/attemptgate_s1_p1_seed113/execution_manifest.json"
+  },
+  {
+   "name": "control_uniform_p1_seed11",
+   "gpu": 0,
+   "seed": 11,
+   "arm": "control_uniform_p1",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 38947960,
+    "padded_tokens_all": 21735992,
+    "accuracy": 0.9249496613582281,
+    "loss": 0.20194584207069563,
+    "wall_seconds": 1016.9157129570376,
+    "seconds_per_step": 0.15530172769655431,
+    "run_seconds": 1071.6,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/control_uniform_p1_seed11/qnli/control_uniform_p1/v2f72efb9a78f1cc0/seed11/attemptcontrol_uniform_p1_seed11/execution_manifest.json"
+  },
+  {
+   "name": "control_uniform_p1_seed13",
+   "gpu": 5,
+   "seed": 13,
+   "arm": "control_uniform_p1",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 39209180,
+    "padded_tokens_all": 21714204,
+    "accuracy": 0.9280615046677649,
+    "loss": 0.18915566034463654,
+    "wall_seconds": 1029.0167562840506,
+    "seconds_per_step": 0.1571497795180285,
+    "run_seconds": 1085.0,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/control_uniform_p1_seed13/qnli/control_uniform_p1/v777accc06b925884/seed13/attemptcontrol_uniform_p1_seed13/execution_manifest.json"
+  },
+  {
+   "name": "control_uniform_p1_seed17",
+   "gpu": 6,
+   "seed": 17,
+   "arm": "control_uniform_p1",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 39110368,
+    "padded_tokens_all": 21691168,
+    "accuracy": 0.9271462566355483,
+    "loss": 0.19657165946245586,
+    "wall_seconds": 1028.3348758020438,
+    "seconds_per_step": 0.15704564383048927,
+    "run_seconds": 1083.9,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/control_uniform_p1_seed17/qnli/control_uniform_p1/v9009705ea86cccd1/seed17/attemptcontrol_uniform_p1_seed17/execution_manifest.json"
+  },
+  {
+   "name": "control_uniform_p1_seed19",
+   "gpu": 3,
+   "seed": 19,
+   "arm": "control_uniform_p1",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 39050112,
+    "padded_tokens_all": 21704320,
+    "accuracy": 0.9295259015193117,
+    "loss": 0.18773177632171767,
+    "wall_seconds": 1034.5887679620646,
+    "seconds_per_step": 0.1580007281554772,
+    "run_seconds": 1090.0,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/control_uniform_p1_seed19/qnli/control_uniform_p1/v2b14505a8197fb86/seed19/attemptcontrol_uniform_p1_seed19/execution_manifest.json"
+  },
+  {
+   "name": "control_uniform_p1_seed23",
+   "gpu": 4,
+   "seed": 23,
+   "arm": "control_uniform_p1",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 39114604,
+    "padded_tokens_all": 21732708,
+    "accuracy": 0.9262310086033315,
+    "loss": 0.19289886780695537,
+    "wall_seconds": 1037.2241193319205,
+    "seconds_per_step": 0.15840319476663417,
+    "run_seconds": 1093.1,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/control_uniform_p1_seed23/qnli/control_uniform_p1/vbeb51b0cc2155c13/seed23/attemptcontrol_uniform_p1_seed23/execution_manifest.json"
+  },
+  {
+   "name": "control_uniform_p1_seed29",
+   "gpu": 7,
+   "seed": 29,
+   "arm": "control_uniform_p1",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 39162906,
+    "padded_tokens_all": 21772954,
+    "accuracy": 0.9280615046677649,
+    "loss": 0.19470253873718063,
+    "wall_seconds": 1040.118473917013,
+    "seconds_per_step": 0.158845215931126,
+    "run_seconds": 1094.0,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/control_uniform_p1_seed29/qnli/control_uniform_p1/v9be18b4aefc8da85/seed29/attemptcontrol_uniform_p1_seed29/execution_manifest.json"
+  },
+  {
+   "name": "control_uniform_p1_seed31",
+   "gpu": 1,
+   "seed": 31,
+   "arm": "control_uniform_p1",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 39131373,
+    "padded_tokens_all": 21749741,
+    "accuracy": 0.9251327109646714,
+    "loss": 0.19121430091711272,
+    "wall_seconds": 1039.2359782110434,
+    "seconds_per_step": 0.15871044261011658,
+    "run_seconds": 1092.5,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/control_uniform_p1_seed31/qnli/control_uniform_p1/v5901184817966b72/seed31/attemptcontrol_uniform_p1_seed31/execution_manifest.json"
+  },
+  {
+   "name": "control_uniform_p1_seed37",
+   "gpu": 2,
+   "seed": 37,
+   "arm": "control_uniform_p1",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 39229760,
+    "padded_tokens_all": 21764594,
+    "accuracy": 0.9262310086033315,
+    "loss": 0.19216783953830258,
+    "wall_seconds": 1046.081473943079,
+    "seconds_per_step": 0.15975587567853985,
+    "run_seconds": 1100.8,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/control_uniform_p1_seed37/qnli/control_uniform_p1/v70e8c959c6c0281c/seed37/attemptcontrol_uniform_p1_seed37/execution_manifest.json"
+  },
+  {
+   "name": "control_uniform_p1_seed41",
+   "gpu": 0,
+   "seed": 41,
+   "arm": "control_uniform_p1",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 39123868,
+    "padded_tokens_all": 21714324,
+    "accuracy": 0.9242174629324547,
+    "loss": 0.19467150246880985,
+    "wall_seconds": 1018.7163492511027,
+    "seconds_per_step": 0.15557671796748665,
+    "run_seconds": 1073.5,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/control_uniform_p1_seed41/qnli/control_uniform_p1/v1d845f942fe4cc8a/seed41/attemptcontrol_uniform_p1_seed41/execution_manifest.json"
+  },
+  {
+   "name": "control_uniform_p1_seed43",
+   "gpu": 5,
+   "seed": 43,
+   "arm": "control_uniform_p1",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 39163661,
+    "padded_tokens_all": 21769165,
+    "accuracy": 0.9251327109646714,
+    "loss": 0.19352644398254765,
+    "wall_seconds": 1026.848003859166,
+    "seconds_per_step": 0.15681857114526054,
+    "run_seconds": 1081.4,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/control_uniform_p1_seed43/qnli/control_uniform_p1/ve59ece6e4d04edeb/seed43/attemptcontrol_uniform_p1_seed43/execution_manifest.json"
+  },
+  {
+   "name": "control_uniform_p1_seed47",
+   "gpu": 6,
+   "seed": 47,
+   "arm": "control_uniform_p1",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 39268458,
+    "padded_tokens_all": 21743622,
+    "accuracy": 0.9236683141131247,
+    "loss": 0.19786488166467275,
+    "wall_seconds": 1034.6398420850746,
+    "seconds_per_step": 0.15800852811317573,
+    "run_seconds": 1091.6,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/control_uniform_p1_seed47/qnli/control_uniform_p1/ve8b46632a7cb84e6/seed47/attemptcontrol_uniform_p1_seed47/execution_manifest.json"
+  },
+  {
+   "name": "control_uniform_p1_seed53",
+   "gpu": 3,
+   "seed": 53,
+   "arm": "control_uniform_p1",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 39320335,
+    "padded_tokens_all": 21732613,
+    "accuracy": 0.9249496613582281,
+    "loss": 0.19333739950502832,
+    "wall_seconds": 1038.352113713976,
+    "seconds_per_step": 0.15857546024953817,
+    "run_seconds": 1093.6,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/control_uniform_p1_seed53/qnli/control_uniform_p1/v1cb22dbfaedc83ed/seed53/attemptcontrol_uniform_p1_seed53/execution_manifest.json"
+  },
+  {
+   "name": "control_uniform_p1_seed59",
+   "gpu": 4,
+   "seed": 59,
+   "arm": "control_uniform_p1",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 39230711,
+    "padded_tokens_all": 21786677,
+    "accuracy": 0.9223869668680212,
+    "loss": 0.19236315850938346,
+    "wall_seconds": 1043.0150295069907,
+    "seconds_per_step": 0.15928757322953432,
+    "run_seconds": 1096.7,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/control_uniform_p1_seed59/qnli/control_uniform_p1/v8f8baa1fc80d057c/seed59/attemptcontrol_uniform_p1_seed59/execution_manifest.json"
+  },
+  {
+   "name": "control_uniform_p1_seed61",
+   "gpu": 7,
+   "seed": 61,
+   "arm": "control_uniform_p1",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 38961867,
+    "padded_tokens_all": 21717323,
+    "accuracy": 0.9264140582097748,
+    "loss": 0.19548514776126863,
+    "wall_seconds": 1039.33480387507,
+    "seconds_per_step": 0.15872553510614998,
+    "run_seconds": 1095.0,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/control_uniform_p1_seed61/qnli/control_uniform_p1/v24a75fad1ba1c0e7/seed61/attemptcontrol_uniform_p1_seed61/execution_manifest.json"
+  },
+  {
+   "name": "control_uniform_p1_seed67",
+   "gpu": 1,
+   "seed": 67,
+   "arm": "control_uniform_p1",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 39181164,
+    "padded_tokens_all": 21756292,
+    "accuracy": 0.9211056196229178,
+    "loss": 0.20720378458554461,
+    "wall_seconds": 1044.2653414020315,
+    "seconds_per_step": 0.15947851884575923,
+    "run_seconds": 1099.7,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/control_uniform_p1_seed67/qnli/control_uniform_p1/v23762747f50e4470/seed67/attemptcontrol_uniform_p1_seed67/execution_manifest.json"
+  },
+  {
+   "name": "control_uniform_p1_seed71",
+   "gpu": 2,
+   "seed": 71,
+   "arm": "control_uniform_p1",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 39176404,
+    "padded_tokens_all": 21733314,
+    "accuracy": 0.9236683141131247,
+    "loss": 0.19120458159039969,
+    "wall_seconds": 1043.3396266370546,
+    "seconds_per_step": 0.1593371451797579,
+    "run_seconds": 1098.0,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/control_uniform_p1_seed71/qnli/control_uniform_p1/v609dc84ea6088834/seed71/attemptcontrol_uniform_p1_seed71/execution_manifest.json"
+  },
+  {
+   "name": "control_uniform_p1_seed73",
+   "gpu": 0,
+   "seed": 73,
+   "arm": "control_uniform_p1",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 39079949,
+    "padded_tokens_all": 21704461,
+    "accuracy": 0.923851363719568,
+    "loss": 0.19789211162057918,
+    "wall_seconds": 1013.5334995859303,
+    "seconds_per_step": 0.15478520152503517,
+    "run_seconds": 1069.3,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/control_uniform_p1_seed73/qnli/control_uniform_p1/vd41c8f36ca9ec25c/seed73/attemptcontrol_uniform_p1_seed73/execution_manifest.json"
+  },
+  {
+   "name": "control_uniform_p1_seed79",
+   "gpu": 5,
+   "seed": 79,
+   "arm": "control_uniform_p1",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 39154539,
+    "padded_tokens_all": 21705963,
+    "accuracy": 0.9251327109646714,
+    "loss": 0.1950075738861647,
+    "wall_seconds": 1026.718323887093,
+    "seconds_per_step": 0.15679876662906123,
+    "run_seconds": 1082.5,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/control_uniform_p1_seed79/qnli/control_uniform_p1/v10f7b29e4b142905/seed79/attemptcontrol_uniform_p1_seed79/execution_manifest.json"
+  },
+  {
+   "name": "control_uniform_p1_seed83",
+   "gpu": 6,
+   "seed": 83,
+   "arm": "control_uniform_p1",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 39220443,
+    "padded_tokens_all": 21771483,
+    "accuracy": 0.9295259015193117,
+    "loss": 0.19113807649964185,
+    "wall_seconds": 1032.3202194829937,
+    "seconds_per_step": 0.15765427909025562,
+    "run_seconds": 1087.5,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/control_uniform_p1_seed83/qnli/control_uniform_p1/v68737e05a850a79a/seed83/attemptcontrol_uniform_p1_seed83/execution_manifest.json"
+  },
+  {
+   "name": "control_uniform_p1_seed89",
+   "gpu": 3,
+   "seed": 89,
+   "arm": "control_uniform_p1",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 38881250,
+    "padded_tokens_all": 21691582,
+    "accuracy": 0.9269632070291048,
+    "loss": 0.19149167638503214,
+    "wall_seconds": 1029.9200604180805,
+    "seconds_per_step": 0.1572877306686134,
+    "run_seconds": 1083.7,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/control_uniform_p1_seed89/qnli/control_uniform_p1/v978c185795bb4851/seed89/attemptcontrol_uniform_p1_seed89/execution_manifest.json"
+  },
+  {
+   "name": "control_uniform_p1_seed97",
+   "gpu": 4,
+   "seed": 97,
+   "arm": "control_uniform_p1",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 39203317,
+    "padded_tokens_all": 21745333,
+    "accuracy": 0.9251327109646714,
+    "loss": 0.19453648314270022,
+    "wall_seconds": 1042.4737219261006,
+    "seconds_per_step": 0.15920490560875084,
+    "run_seconds": 1097.4,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/control_uniform_p1_seed97/qnli/control_uniform_p1/vdd528361f2432ee9/seed97/attemptcontrol_uniform_p1_seed97/execution_manifest.json"
+  },
+  {
+   "name": "control_uniform_p1_seed107",
+   "gpu": 7,
+   "seed": 107,
+   "arm": "control_uniform_p1",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 38968284,
+    "padded_tokens_all": 21710430,
+    "accuracy": 0.9264140582097748,
+    "loss": 0.19328569125915301,
+    "wall_seconds": 1039.1427851931658,
+    "seconds_per_step": 0.15869621032271927,
+    "run_seconds": 1094.0,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/control_uniform_p1_seed107/qnli/control_uniform_p1/v4b1f23d35499fed6/seed107/attemptcontrol_uniform_p1_seed107/execution_manifest.json"
+  },
+  {
+   "name": "control_uniform_p1_seed109",
+   "gpu": 1,
+   "seed": 109,
+   "arm": "control_uniform_p1",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 39027621,
+    "padded_tokens_all": 21727855,
+    "accuracy": 0.9229361156873512,
+    "loss": 0.19838874250699504,
+    "wall_seconds": 1038.9473782049026,
+    "seconds_per_step": 0.15866636808260579,
+    "run_seconds": 1094.9,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/control_uniform_p1_seed109/qnli/control_uniform_p1/ve052d369ab519466/seed109/attemptcontrol_uniform_p1_seed109/execution_manifest.json"
+  },
+  {
+   "name": "control_uniform_p1_seed113",
+   "gpu": 2,
+   "seed": 113,
+   "arm": "control_uniform_p1",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 39168031,
+    "padded_tokens_all": 21726327,
+    "accuracy": 0.9247666117517848,
+    "loss": 0.1920323110632728,
+    "wall_seconds": 1042.9580199320335,
+    "seconds_per_step": 0.15927886681918654,
+    "run_seconds": 1096.6,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/control_uniform_p1_seed113/qnli/control_uniform_p1/vafe99ec90690fdd1/seed113/attemptcontrol_uniform_p1_seed113/execution_manifest.json"
+  },
+  {
+   "name": "equal_compute_seed11",
+   "gpu": 0,
+   "seed": 11,
+   "arm": "equal_compute",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 38970996,
+    "padded_tokens_all": 12990332,
+    "accuracy": 0.9315394471901886,
+    "loss": 0.19491831223737313,
+    "wall_seconds": 1001.9134102619719,
+    "seconds_per_step": 0.2550696054638421,
+    "run_seconds": 1054.7,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/equal_compute_seed11/qnli/equal_compute/ve7788d2c191eb943/seed11/attemptequal_compute_seed11/execution_manifest.json"
+  },
+  {
+   "name": "equal_compute_seed13",
+   "gpu": 5,
+   "seed": 13,
+   "arm": "equal_compute",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 39093726,
+    "padded_tokens_all": 13031242,
+    "accuracy": 0.9298920007321985,
+    "loss": 0.20327941538179922,
+    "wall_seconds": 1013.8913455239963,
+    "seconds_per_step": 0.2581189779847241,
+    "run_seconds": 1068.9,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/equal_compute_seed13/qnli/equal_compute/vcfef34e03cf8b90a/seed13/attemptequal_compute_seed13/execution_manifest.json"
+  },
+  {
+   "name": "equal_compute_seed17",
+   "gpu": 6,
+   "seed": 17,
+   "arm": "equal_compute",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 39013578,
+    "padded_tokens_all": 13004526,
+    "accuracy": 0.9276954054548783,
+    "loss": 0.1952353004415939,
+    "wall_seconds": 1014.8457524680998,
+    "seconds_per_step": 0.2583619532759928,
+    "run_seconds": 1068.6,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/equal_compute_seed17/qnli/equal_compute/v74135ef564084d86/seed17/attemptequal_compute_seed17/execution_manifest.json"
+  },
+  {
+   "name": "equal_compute_seed19",
+   "gpu": 3,
+   "seed": 19,
+   "arm": "equal_compute",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 38950368,
+    "padded_tokens_all": 12983456,
+    "accuracy": 0.9326377448288486,
+    "loss": 0.1864717903958012,
+    "wall_seconds": 1021.8157588900067,
+    "seconds_per_step": 0.26013639482943146,
+    "run_seconds": 1075.5,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/equal_compute_seed19/qnli/equal_compute/vac1abdf9ea1918ad/seed19/attemptequal_compute_seed19/execution_manifest.json"
+  },
+  {
+   "name": "equal_compute_seed23",
+   "gpu": 4,
+   "seed": 23,
+   "arm": "equal_compute",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 39194700,
+    "padded_tokens_all": 13064900,
+    "accuracy": 0.9335529928610653,
+    "loss": 0.19126072236301478,
+    "wall_seconds": 1027.383635936072,
+    "seconds_per_step": 0.26155387880246234,
+    "run_seconds": 1082.3,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/equal_compute_seed23/qnli/equal_compute/v9bbe56c4e41d9f73/seed23/attemptequal_compute_seed23/execution_manifest.json"
+  },
+  {
+   "name": "equal_compute_seed29",
+   "gpu": 7,
+   "seed": 29,
+   "arm": "equal_compute",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 39124845,
+    "padded_tokens_all": 13041615,
+    "accuracy": 0.9262310086033315,
+    "loss": 0.19377327292650234,
+    "wall_seconds": 1031.128421651898,
+    "seconds_per_step": 0.2625072356547602,
+    "run_seconds": 1086.5,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/equal_compute_seed29/qnli/equal_compute/v617d85c0ff1e0ae4/seed29/attemptequal_compute_seed29/execution_manifest.json"
+  },
+  {
+   "name": "equal_compute_seed31",
+   "gpu": 1,
+   "seed": 31,
+   "arm": "equal_compute",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 39191205,
+    "padded_tokens_all": 13063735,
+    "accuracy": 0.928610653487095,
+    "loss": 0.2037538427865682,
+    "wall_seconds": 1031.6467719420325,
+    "seconds_per_step": 0.26263919855958057,
+    "run_seconds": 1086.4,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/equal_compute_seed31/qnli/equal_compute/ve6b795923c643ea1/seed31/attemptequal_compute_seed31/execution_manifest.json"
+  },
+  {
+   "name": "equal_compute_seed37",
+   "gpu": 2,
+   "seed": 37,
+   "arm": "equal_compute",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 39154869,
+    "padded_tokens_all": 13051623,
+    "accuracy": 0.9276954054548783,
+    "loss": 0.19838882652412246,
+    "wall_seconds": 1034.5089569510892,
+    "seconds_per_step": 0.26336786073092905,
+    "run_seconds": 1090.0,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/equal_compute_seed37/qnli/equal_compute/v64ad7a004256276b/seed37/attemptequal_compute_seed37/execution_manifest.json"
+  },
+  {
+   "name": "equal_compute_seed41",
+   "gpu": 0,
+   "seed": 41,
+   "arm": "equal_compute",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 39253068,
+    "padded_tokens_all": 13084356,
+    "accuracy": 0.9262310086033315,
+    "loss": 0.19813652539807494,
+    "wall_seconds": 1008.9653642589692,
+    "seconds_per_step": 0.25686490943456447,
+    "run_seconds": 1063.6,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/equal_compute_seed41/qnli/equal_compute/v8ac76577cba87d51/seed41/attemptequal_compute_seed41/execution_manifest.json"
+  },
+  {
+   "name": "equal_compute_seed43",
+   "gpu": 5,
+   "seed": 43,
+   "arm": "equal_compute",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 39340908,
+    "padded_tokens_all": 13113636,
+    "accuracy": 0.9300750503386418,
+    "loss": 0.20284004171765727,
+    "wall_seconds": 1019.3181475978345,
+    "seconds_per_step": 0.25950054674079287,
+    "run_seconds": 1073.5,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/equal_compute_seed43/qnli/equal_compute/v6b040e095029465d/seed43/attemptequal_compute_seed43/execution_manifest.json"
+  },
+  {
+   "name": "equal_compute_seed47",
+   "gpu": 6,
+   "seed": 47,
+   "arm": "equal_compute",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 39162198,
+    "padded_tokens_all": 13054066,
+    "accuracy": 0.9293428519128684,
+    "loss": 0.20266345884148376,
+    "wall_seconds": 1019.1921374769881,
+    "seconds_per_step": 0.25946846677112734,
+    "run_seconds": 1074.8,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/equal_compute_seed47/qnli/equal_compute/v8dca0b1d5be04dd5/seed47/attemptequal_compute_seed47/execution_manifest.json"
+  },
+  {
+   "name": "equal_compute_seed53",
+   "gpu": 3,
+   "seed": 53,
+   "arm": "equal_compute",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 39133167,
+    "padded_tokens_all": 13044389,
+    "accuracy": 0.9295259015193117,
+    "loss": 0.1907603779752111,
+    "wall_seconds": 1027.2769916879479,
+    "seconds_per_step": 0.26152672904479324,
+    "run_seconds": 1082.0,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/equal_compute_seed53/qnli/equal_compute/v0029add92ad871ca/seed53/attemptequal_compute_seed53/execution_manifest.json"
+  },
+  {
+   "name": "equal_compute_seed59",
+   "gpu": 4,
+   "seed": 59,
+   "arm": "equal_compute",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 39241059,
+    "padded_tokens_all": 13080353,
+    "accuracy": 0.9309902983708584,
+    "loss": 0.19800523010754398,
+    "wall_seconds": 1029.1068549391348,
+    "seconds_per_step": 0.2619925801779875,
+    "run_seconds": 1085.4,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/equal_compute_seed59/qnli/equal_compute/v1a1aac676262f31a/seed59/attemptequal_compute_seed59/execution_manifest.json"
+  },
+  {
+   "name": "equal_compute_seed61",
+   "gpu": 7,
+   "seed": 61,
+   "arm": "equal_compute",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 39101109,
+    "padded_tokens_all": 13033703,
+    "accuracy": 0.9297089511257551,
+    "loss": 0.1840377568396679,
+    "wall_seconds": 1027.9723313201685,
+    "seconds_per_step": 0.2617037503360918,
+    "run_seconds": 1082.8,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/equal_compute_seed61/qnli/equal_compute/v447d5d368c5bc89b/seed61/attemptequal_compute_seed61/execution_manifest.json"
+  },
+  {
+   "name": "equal_compute_seed67",
+   "gpu": 1,
+   "seed": 67,
+   "arm": "equal_compute",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 39091068,
+    "padded_tokens_all": 13030356,
+    "accuracy": 0.9308072487644151,
+    "loss": 0.19119391464475702,
+    "wall_seconds": 1030.0147665389813,
+    "seconds_per_step": 0.26222371856898713,
+    "run_seconds": 1083.9,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/equal_compute_seed67/qnli/equal_compute/v58f505ee6db465fc/seed67/attemptequal_compute_seed67/execution_manifest.json"
+  },
+  {
+   "name": "equal_compute_seed71",
+   "gpu": 2,
+   "seed": 71,
+   "arm": "equal_compute",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 39057723,
+    "padded_tokens_all": 13019241,
+    "accuracy": 0.9346512904997254,
+    "loss": 0.18333480900053617,
+    "wall_seconds": 1032.8319014559966,
+    "seconds_per_step": 0.2629409117759665,
+    "run_seconds": 1088.0,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/equal_compute_seed71/qnli/equal_compute/v1907b89befe99427/seed71/attemptequal_compute_seed71/execution_manifest.json"
+  },
+  {
+   "name": "equal_compute_seed73",
+   "gpu": 0,
+   "seed": 73,
+   "arm": "equal_compute",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 39078837,
+    "padded_tokens_all": 13026279,
+    "accuracy": 0.9297089511257551,
+    "loss": 0.19949505546471366,
+    "wall_seconds": 1007.0077200660016,
+    "seconds_per_step": 0.2563665275117112,
+    "run_seconds": 1060.5,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/equal_compute_seed73/qnli/equal_compute/vbd4d0e0766b7b5c5/seed73/attemptequal_compute_seed73/execution_manifest.json"
+  },
+  {
+   "name": "equal_compute_seed79",
+   "gpu": 5,
+   "seed": 79,
+   "arm": "equal_compute",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 39119541,
+    "padded_tokens_all": 13039847,
+    "accuracy": 0.9284276038806517,
+    "loss": 0.19349113940297957,
+    "wall_seconds": 1015.6784053600859,
+    "seconds_per_step": 0.25857393211814816,
+    "run_seconds": 1070.0,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/equal_compute_seed79/qnli/equal_compute/vae13c7b390cde973/seed79/attemptequal_compute_seed79/execution_manifest.json"
+  },
+  {
+   "name": "equal_compute_seed83",
+   "gpu": 6,
+   "seed": 83,
+   "arm": "equal_compute",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 39152643,
+    "padded_tokens_all": 13050881,
+    "accuracy": 0.9304411495515285,
+    "loss": 0.19687252682511805,
+    "wall_seconds": 1018.3912071329542,
+    "seconds_per_step": 0.25926456393405145,
+    "run_seconds": 1071.8,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/equal_compute_seed83/qnli/equal_compute/v66a7a69666fe24fd/seed83/attemptequal_compute_seed83/execution_manifest.json"
+  },
+  {
+   "name": "equal_compute_seed89",
+   "gpu": 3,
+   "seed": 89,
+   "arm": "equal_compute",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 39138294,
+    "padded_tokens_all": 13046098,
+    "accuracy": 0.9273293062419916,
+    "loss": 0.19169970870061648,
+    "wall_seconds": 1027.2727149578277,
+    "seconds_per_step": 0.26152564026421277,
+    "run_seconds": 1082.5,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/equal_compute_seed89/qnli/equal_compute/v55e632488f202131/seed89/attemptequal_compute_seed89/execution_manifest.json"
+  },
+  {
+   "name": "equal_compute_seed97",
+   "gpu": 4,
+   "seed": 97,
+   "arm": "equal_compute",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 39099714,
+    "padded_tokens_all": 13033238,
+    "accuracy": 0.9293428519128684,
+    "loss": 0.19251700480757192,
+    "wall_seconds": 1025.540888412157,
+    "seconds_per_step": 0.2610847475591031,
+    "run_seconds": 1079.8,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/equal_compute_seed97/qnli/equal_compute/vca54f3bcd029217a/seed97/attemptequal_compute_seed97/execution_manifest.json"
+  },
+  {
+   "name": "equal_compute_seed107",
+   "gpu": 7,
+   "seed": 107,
+   "arm": "equal_compute",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 39010557,
+    "padded_tokens_all": 13003519,
+    "accuracy": 0.9311733479773019,
+    "loss": 0.18786942204090565,
+    "wall_seconds": 1025.9164399898145,
+    "seconds_per_step": 0.26118035641288556,
+    "run_seconds": 1079.4,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/equal_compute_seed107/qnli/equal_compute/ve08e2359d8488843/seed107/attemptequal_compute_seed107/execution_manifest.json"
+  },
+  {
+   "name": "equal_compute_seed109",
+   "gpu": 1,
+   "seed": 109,
+   "arm": "equal_compute",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 39234801,
+    "padded_tokens_all": 13078267,
+    "accuracy": 0.9276954054548783,
+    "loss": 0.18981370089005228,
+    "wall_seconds": 1033.0862837259192,
+    "seconds_per_step": 0.26300567304631345,
+    "run_seconds": 1088.2,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/equal_compute_seed109/qnli/equal_compute/vca0a8385a6bdb232/seed109/attemptequal_compute_seed109/execution_manifest.json"
+  },
+  {
+   "name": "equal_compute_seed113",
+   "gpu": 2,
+   "seed": 113,
+   "arm": "equal_compute",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 39326172,
+    "padded_tokens_all": 13108724,
+    "accuracy": 0.9284276038806517,
+    "loss": 0.19453267890052353,
+    "wall_seconds": 1038.743534969166,
+    "seconds_per_step": 0.26444591012453306,
+    "run_seconds": 1093.6,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/equal_compute_seed113/qnli/equal_compute/v77909694353c8ee1/seed113/attemptequal_compute_seed113/execution_manifest.json"
+  },
+  {
+   "name": "reduced_steps_seed11",
+   "gpu": 0,
+   "seed": 11,
+   "arm": "reduced_steps",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 25910208,
+    "padded_tokens_all": 8636736,
+    "accuracy": 0.9273293062419916,
+    "loss": 0.18889063100838385,
+    "wall_seconds": 667.5638145341072,
+    "seconds_per_step": 0.2548926363245923,
+    "run_seconds": 721.9,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/reduced_steps_seed11/qnli/reduced_steps/v5aa282b92ab117b6/seed11/attemptreduced_steps_seed11/execution_manifest.json"
+  },
+  {
+   "name": "reduced_steps_seed13",
+   "gpu": 5,
+   "seed": 13,
+   "arm": "reduced_steps",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 26021952,
+    "padded_tokens_all": 8673984,
+    "accuracy": 0.9267801574226615,
+    "loss": 0.18808219645260324,
+    "wall_seconds": 675.4837912819348,
+    "seconds_per_step": 0.25791668242914656,
+    "run_seconds": 729.2,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/reduced_steps_seed13/qnli/reduced_steps/v5d691c9a420262f7/seed13/attemptreduced_steps_seed13/execution_manifest.json"
+  },
+  {
+   "name": "reduced_steps_seed17",
+   "gpu": 6,
+   "seed": 17,
+   "arm": "reduced_steps",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 26071296,
+    "padded_tokens_all": 8690432,
+    "accuracy": 0.9249496613582281,
+    "loss": 0.19166162174720805,
+    "wall_seconds": 678.8604491848964,
+    "seconds_per_step": 0.25920597525196504,
+    "run_seconds": 732.9,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/reduced_steps_seed17/qnli/reduced_steps/v7cf0bb793e86fa79/seed17/attemptreduced_steps_seed17/execution_manifest.json"
+  },
+  {
+   "name": "reduced_steps_seed19",
+   "gpu": 3,
+   "seed": 19,
+   "arm": "reduced_steps",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 26110464,
+    "padded_tokens_all": 8703488,
+    "accuracy": 0.9265971078162182,
+    "loss": 0.18177286874957732,
+    "wall_seconds": 685.7990891709924,
+    "seconds_per_step": 0.2618553223256939,
+    "run_seconds": 741.1,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/reduced_steps_seed19/qnli/reduced_steps/vc06a1d1bc4b29a40/seed19/attemptreduced_steps_seed19/execution_manifest.json"
+  },
+  {
+   "name": "reduced_steps_seed23",
+   "gpu": 4,
+   "seed": 23,
+   "arm": "reduced_steps",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 26039040,
+    "padded_tokens_all": 8679680,
+    "accuracy": 0.929159802306425,
+    "loss": 0.18272412383259598,
+    "wall_seconds": 686.0387055061292,
+    "seconds_per_step": 0.2619468138625923,
+    "run_seconds": 741.8,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/reduced_steps_seed23/qnli/reduced_steps/v6dd108bb5bcf9629/seed23/attemptreduced_steps_seed23/execution_manifest.json"
+  },
+  {
+   "name": "reduced_steps_seed29",
+   "gpu": 7,
+   "seed": 29,
+   "arm": "reduced_steps",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 26210112,
+    "padded_tokens_all": 8736704,
+    "accuracy": 0.923851363719568,
+    "loss": 0.19198961677883825,
+    "wall_seconds": 689.1933553940617,
+    "seconds_per_step": 0.2631513384475226,
+    "run_seconds": 741.9,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/reduced_steps_seed29/qnli/reduced_steps/veead3bd0ff0a5bab/seed29/attemptreduced_steps_seed29/execution_manifest.json"
+  },
+  {
+   "name": "reduced_steps_seed31",
+   "gpu": 1,
+   "seed": 31,
+   "arm": "reduced_steps",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 26054592,
+    "padded_tokens_all": 8684864,
+    "accuracy": 0.9275123558484349,
+    "loss": 0.1875161560228101,
+    "wall_seconds": 686.8811774998903,
+    "seconds_per_step": 0.26226849083615517,
+    "run_seconds": 742.3,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/reduced_steps_seed31/qnli/reduced_steps/vaab3f4baeae970eb/seed31/attemptreduced_steps_seed31/execution_manifest.json"
+  },
+  {
+   "name": "reduced_steps_seed37",
+   "gpu": 0,
+   "seed": 37,
+   "arm": "reduced_steps",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 26099328,
+    "padded_tokens_all": 8699776,
+    "accuracy": 0.9251327109646714,
+    "loss": 0.18797408518131326,
+    "wall_seconds": 670.9527700680774,
+    "seconds_per_step": 0.2561866246918967,
+    "run_seconds": 724.2,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/reduced_steps_seed37/qnli/reduced_steps/v6b8a8d9c43ae02e7/seed37/attemptreduced_steps_seed37/execution_manifest.json"
+  },
+  {
+   "name": "reduced_steps_seed41",
+   "gpu": 2,
+   "seed": 41,
+   "arm": "reduced_steps",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 25865568,
+    "padded_tokens_all": 8621856,
+    "accuracy": 0.9260479589968882,
+    "loss": 0.18886826481003913,
+    "wall_seconds": 684.3188604561146,
+    "seconds_per_step": 0.26129013381294947,
+    "run_seconds": 739.1,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/reduced_steps_seed41/qnli/reduced_steps/v096fcbebc58c380b/seed41/attemptreduced_steps_seed41/execution_manifest.json"
+  },
+  {
+   "name": "reduced_steps_seed43",
+   "gpu": 5,
+   "seed": 43,
+   "arm": "reduced_steps",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 26210496,
+    "padded_tokens_all": 8736832,
+    "accuracy": 0.9223869668680212,
+    "loss": 0.196431798936464,
+    "wall_seconds": 679.5611128571909,
+    "seconds_per_step": 0.25947350624558646,
+    "run_seconds": 734.7,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/reduced_steps_seed43/qnli/reduced_steps/va51be03c1e57cfb2/seed43/attemptreduced_steps_seed43/execution_manifest.json"
+  },
+  {
+   "name": "reduced_steps_seed47",
+   "gpu": 6,
+   "seed": 47,
+   "arm": "reduced_steps",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 26024448,
+    "padded_tokens_all": 8674816,
+    "accuracy": 0.923302214900238,
+    "loss": 0.1919152631376463,
+    "wall_seconds": 676.7613460868597,
+    "seconds_per_step": 0.2584044849510728,
+    "run_seconds": 729.9,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/reduced_steps_seed47/qnli/reduced_steps/v0722cf61203fdd18/seed47/attemptreduced_steps_seed47/execution_manifest.json"
+  },
+  {
+   "name": "reduced_steps_seed53",
+   "gpu": 3,
+   "seed": 53,
+   "arm": "reduced_steps",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 26149056,
+    "padded_tokens_all": 8716352,
+    "accuracy": 0.9256818597840014,
+    "loss": 0.18802553934643343,
+    "wall_seconds": 686.5277894691098,
+    "seconds_per_step": 0.26213355840744934,
+    "run_seconds": 741.5,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/reduced_steps_seed53/qnli/reduced_steps/vc27905bc397d289d/seed53/attemptreduced_steps_seed53/execution_manifest.json"
+  },
+  {
+   "name": "reduced_steps_seed59",
+   "gpu": 4,
+   "seed": 59,
+   "arm": "reduced_steps",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 26126016,
+    "padded_tokens_all": 8708672,
+    "accuracy": 0.9282445542742083,
+    "loss": 0.186887710948316,
+    "wall_seconds": 687.382331226021,
+    "seconds_per_step": 0.26245984391982474,
+    "run_seconds": 742.7,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/reduced_steps_seed59/qnli/reduced_steps/vfdfb52286bfa3544/seed59/attemptreduced_steps_seed59/execution_manifest.json"
+  },
+  {
+   "name": "reduced_steps_seed61",
+   "gpu": 7,
+   "seed": 61,
+   "arm": "reduced_steps",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 25996224,
+    "padded_tokens_all": 8665408,
+    "accuracy": 0.9287937030935384,
+    "loss": 0.18255346629965682,
+    "wall_seconds": 684.0938406179193,
+    "seconds_per_step": 0.2612042155853071,
+    "run_seconds": 738.3,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/reduced_steps_seed61/qnli/reduced_steps/v4e34c1b652842410/seed61/attemptreduced_steps_seed61/execution_manifest.json"
+  },
+  {
+   "name": "reduced_steps_seed67",
+   "gpu": 1,
+   "seed": 67,
+   "arm": "reduced_steps",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 26093376,
+    "padded_tokens_all": 8697792,
+    "accuracy": 0.9247666117517848,
+    "loss": 0.19018921179963885,
+    "wall_seconds": 688.1542344940826,
+    "seconds_per_step": 0.2627545759809403,
+    "run_seconds": 743.7,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/reduced_steps_seed67/qnli/reduced_steps/ve78e36ecaa38c44f/seed67/attemptreduced_steps_seed67/execution_manifest.json"
+  },
+  {
+   "name": "reduced_steps_seed71",
+   "gpu": 0,
+   "seed": 71,
+   "arm": "reduced_steps",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 26059008,
+    "padded_tokens_all": 8686336,
+    "accuracy": 0.9297089511257551,
+    "loss": 0.18489171246262057,
+    "wall_seconds": 671.9490488409065,
+    "seconds_per_step": 0.2565670289579635,
+    "run_seconds": 725.7,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/reduced_steps_seed71/qnli/reduced_steps/v2cbb255f2933a70e/seed71/attemptreduced_steps_seed71/execution_manifest.json"
+  },
+  {
+   "name": "reduced_steps_seed73",
+   "gpu": 2,
+   "seed": 73,
+   "arm": "reduced_steps",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 26138784,
+    "padded_tokens_all": 8712928,
+    "accuracy": 0.9289767526999817,
+    "loss": 0.18294582236779822,
+    "wall_seconds": 690.1658754828386,
+    "seconds_per_step": 0.26352267105110294,
+    "run_seconds": 744.9,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/reduced_steps_seed73/qnli/reduced_steps/ve83246f968e50fb1/seed73/attemptreduced_steps_seed73/execution_manifest.json"
+  },
+  {
+   "name": "reduced_steps_seed79",
+   "gpu": 5,
+   "seed": 79,
+   "arm": "reduced_steps",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 26094336,
+    "padded_tokens_all": 8698112,
+    "accuracy": 0.9265971078162182,
+    "loss": 0.18704146261335663,
+    "wall_seconds": 676.2228772498202,
+    "seconds_per_step": 0.2581988840205499,
+    "run_seconds": 730.9,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/reduced_steps_seed79/qnli/reduced_steps/v4592962ba7ee423d/seed79/attemptreduced_steps_seed79/execution_manifest.json"
+  },
+  {
+   "name": "reduced_steps_seed83",
+   "gpu": 6,
+   "seed": 83,
+   "arm": "reduced_steps",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 26212416,
+    "padded_tokens_all": 8737472,
+    "accuracy": 0.9251327109646714,
+    "loss": 0.19077053625745563,
+    "wall_seconds": 681.9558560610749,
+    "seconds_per_step": 0.2603878793665807,
+    "run_seconds": 734.9,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/reduced_steps_seed83/qnli/reduced_steps/vaeb1d0f6009a1098/seed83/attemptreduced_steps_seed83/execution_manifest.json"
+  },
+  {
+   "name": "reduced_steps_seed89",
+   "gpu": 3,
+   "seed": 89,
+   "arm": "reduced_steps",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 26144448,
+    "padded_tokens_all": 8714816,
+    "accuracy": 0.9249496613582281,
+    "loss": 0.18864022744415487,
+    "wall_seconds": 683.7268831399269,
+    "seconds_per_step": 0.26106410200073576,
+    "run_seconds": 737.2,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/reduced_steps_seed89/qnli/reduced_steps/vc774eabb03c85701/seed89/attemptreduced_steps_seed89/execution_manifest.json"
+  },
+  {
+   "name": "reduced_steps_seed97",
+   "gpu": 4,
+   "seed": 97,
+   "arm": "reduced_steps",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 26110944,
+    "padded_tokens_all": 8703648,
+    "accuracy": 0.9264140582097748,
+    "loss": 0.19077149821292255,
+    "wall_seconds": 683.977123233024,
+    "seconds_per_step": 0.26115964995533564,
+    "run_seconds": 738.9,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/reduced_steps_seed97/qnli/reduced_steps/vcdedbd350c94645b/seed97/attemptreduced_steps_seed97/execution_manifest.json"
+  },
+  {
+   "name": "reduced_steps_seed107",
+   "gpu": 7,
+   "seed": 107,
+   "arm": "reduced_steps",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 26113440,
+    "padded_tokens_all": 8704480,
+    "accuracy": 0.9302580999450851,
+    "loss": 0.18825316729998165,
+    "wall_seconds": 686.0601011400577,
+    "seconds_per_step": 0.26195498325317207,
+    "run_seconds": 739.4,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/reduced_steps_seed107/qnli/reduced_steps/v68d713bc90097373/seed107/attemptreduced_steps_seed107/execution_manifest.json"
+  },
+  {
+   "name": "reduced_steps_seed109",
+   "gpu": 1,
+   "seed": 109,
+   "arm": "reduced_steps",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 25952928,
+    "padded_tokens_all": 8650976,
+    "accuracy": 0.9249496613582281,
+    "loss": 0.1917653155429403,
+    "wall_seconds": 681.3587438850664,
+    "seconds_per_step": 0.2601598869358787,
+    "run_seconds": 734.9,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/reduced_steps_seed109/qnli/reduced_steps/vdc02e9b1824c2f59/seed109/attemptreduced_steps_seed109/execution_manifest.json"
+  },
+  {
+   "name": "reduced_steps_seed113",
+   "gpu": 0,
+   "seed": 113,
+   "arm": "reduced_steps",
+   "ok": true,
+   "fails": [],
+   "notes": [],
+   "facts": {
+    "compute_units_padded": 26219328,
+    "padded_tokens_all": 8739776,
+    "accuracy": 0.9254988101775581,
+    "loss": 0.18942834392432742,
+    "wall_seconds": 672.5593496940564,
+    "seconds_per_step": 0.2568000571569517,
+    "run_seconds": 726.6,
+    "cuda": {
+     "device_count": 1,
+     "name": "Tesla V100-SXM2-32GB",
+     "capability": [
+      7,
+      0
+     ],
+     "cuda_version": "12.6",
+     "cudnn_version": 90501
+    },
+    "cudnn_deterministic": false
+   },
+   "manifest": "runs/reduced_steps_seed113/qnli/reduced_steps/v15f6a01b043b958a/seed113/attemptreduced_steps_seed113/execution_manifest.json"
+  }
+ ],
+ "expect": {
+  "executable_prefix": "/raid/qwen-v100/",
+  "torch": "2.7.1+cu126",
+  "transformers": "4.56.0",
+  "datasets": "5.0.1",
+  "device": "cuda",
+  "model_device": "cuda:0",
+  "gpu_name_contains": "V100",
+  "parameters": "149606402",
+  "attn_implementation": "eager",
+  "model_revision": "45d08642849e5c5701b162671ac811b7654bfd9f",
+  "dataset_revision": "bcdcba79d07bc864c1c254ccfcedcce55bcc9a8c",
+  "probe_file_sha256": "234d1a48c822894e954d442d05ee6ff91d3c0569db191fde8e3a8a86aeb2d408"
+ }
+}
