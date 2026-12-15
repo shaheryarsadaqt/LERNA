@@ -70,6 +70,7 @@ docs/                design notes, decisions and the v4 supervisor sign-off
   preregistration/   pre-registrations v1 to v3 and the deviations log
   project_notes/     roadmaps, plans and working notes from the project
 figures/phase1_1/    figures from the Phase 1.1 study
+results/             consolidated results of the v4 forward-pass gate studies
 ```
 
 ## Code
@@ -89,7 +90,7 @@ figures/phase1_1/    figures from the Phase 1.1 study
 | Phase 1.1 baselines (ModernBERT-base, GLUE) | `scripts/run_baseline_glue.py` | tag `phase1.1-pilot-frozen` |
 | Phase 1.2 baselines (Ettin-150M) | `scripts/run_phase1_2_ettin.py`, `scripts/run_phase1_2_simple_baselines.py`; statistics in `scripts/phase1_2_*.py` | tag `prereg-v1` |
 | Phase 1.3 matched-budget controller matrix | `scripts/run_ablation_study.py` | `docs/preregistration/` |
-| Forward-pass gate (v4): Stage 0 oracle probe, Stage 2 QNLI confirmatory run, SST-2 replication | `scripts/stage0_oracle_probe.py`, `scripts/stage2_confirmatory.py`, `scripts/stage2_sst2_replication.py` | `experiments/PREREG_V4.md`; tags `v4-prereg-r3` and `v4-results-final` |
+| Forward-pass gate (v4): Stage 0 oracle probe, Stage 2 QNLI confirmatory run, SST-2 replication | `scripts/stage0_oracle_probe.py`, `scripts/stage2_confirmatory.py`, `scripts/stage2_sst2_replication.py` | `experiments/PREREG_V4.md`, Stage 0 decision in `docs/gate_a_decision.md`, results in `results/`; tags `v4-prereg-r3` and `v4-results-final` |
 | Rounds 12 to 20: compared methods, UltraBERT, causal LMs, small batch, SwDPP | `scripts/run_controller_ablation.py` | run archives in tags `thesis-records-2026-11-12` and `thesis-records-2026-11-13` |
 
 Each launcher's docstring gives its exact command line. The pre-registered runners check that the checkout matches their pre-registration tag before they start. [`docs/preregistration/README.md`](docs/preregistration/README.md) lists the pre-registered plans, the deviations log and what each git tag marks.

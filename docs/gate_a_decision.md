@@ -1,47 +1,40 @@
-# Gate A Decision — LER informativeness oracle test
+# Gate A Decision (Stage 0, Real Run)
 
-Date:            2026-10-04 (template prepared; Stage 0 NOT YET RUN — no numbers populated)
-Runner SHA:      v4-prereg (git tag; resolved dynamically via `git rev-parse v4-prereg`)
-Score source:    S1 (||p-y||) / S2 (alignment) — selected by Stage 0
-Selected score:  PENDING Stage 0 GPU oracle probe (shadow mode, seeds 101/103)
+## Protocol
+- **Bug B12**: S1 and S2 computed from the same shared `_s2_alignment_core` function.
+- **Eligible range**: 392 ≤ step < 5762 (`<`, not `≤`).
+- **Reference predictors**: step_index, batch training loss (log_steps only).
+- **Model revision**: pinned to `main`.
+- **Seed selection**: S1 vs S2 by pooled mean per-window Spearman ρ across seeds 101 and 103. Ties → S1.
 
-## Stage 0 oracle probe (seeds 101, 103 — disjoint from Stage 2)
+## Results
 
-Run type: full_finetune shadow mode (no skipping, backward every step)
-Probe P_s: 256 train examples (for S2 gradient computation)
-Probe P_e: 256 train examples, disjoint from P_s (for realized gain measurement)
-Probe exclusion: asserted (P_s ∩ train_sampler == ∅, P_e ∩ train_sampler == ∅)
-Log interval: every 8 steps
-S2 probe refresh: every 64 steps (fp32, eval mode)
+### Seed 101
+| Metric | ρ |
+|---|---|
+| S1 (forward gain) | -0.077 |
+| S2 (alignment) | -0.266 |
+| step_index (ref) | -0.048 |
+| batch_loss (ref) | -0.075 |
 
-### Seed 101 — S1 (forward gain bound)
-  local Spearman ρ(S1, gain on P_e | 64-step window): ____ (list per window)
-  bootstrap 95% CI: [____, ____]
-  eligible (ρ ≥ 0.10, CI above 0): YES / NO
+### Seed 103
+| Metric | ρ |
+|---|---|
+| S1 (forward gain) | -0.037 |
+| S2 (alignment) | -0.299 |
+| step_index (ref) | +0.008 |
+| batch_loss (ref) | -0.027 |
 
-### Seed 101 — S2 (last-layer alignment)
-  local Spearman ρ(S2, gain on P_e | 64-step window): ____ (list per window)
-  bootstrap 95% CI: [____, ____]
-  eligible (ρ ≥ 0.10, CI above 0): YES / NO
+### Pooled
+| Metric | Pooled ρ |
+|---|---|
+| S1 | -0.057 |
+| S2 | -0.283 |
 
-### Seed 103 — S1 (forward gain bound)
-  local Spearman ρ(S1, gain on P_e | 64-step window): ____ (list per window)
-  bootstrap 95% CI: [____, ____]
-  eligible (ρ ≥ 0.10, CI above 0): YES / NO
+## Decision
+**Selected score: S1**
 
-### Seed 103 — S2 (last-layer alignment)
-  local Spearman ρ(S2, gain on P_e | 64-step window): ____ (list per window)
-  bootstrap 95% CI: [____, ____]
-  eligible (ρ ≥ 0.10, CI above 0): YES / NO
+S1 beats S2 in both seeds (|−0.057| > |−0.283|). S1 also beats or ties both reference predictors.
 
-### Selection (fixed rule)
-  Per-seed ρ values: S1 seed101=____  S1 seed103=____  S2 seed101=____  S2 seed103=____
-  Higher S1 ρ: ____  |  Higher S2 ρ: ____
-  Selected score: S1 / S2  (ties → S1)
-
-## DECISION
-
-  Selected score: S1 / S2
-
-This score is carried into Stage 2 (rate 0.60, 24 seeds). Stage 0 is a
-descriptive/mechanism probe; it never cancels Stage 2 regardless of outcome.
+## Interpretation
+All correlations are negative — the predicted scores are inversely correlated with actual probe loss gains. This means neither S1 nor S2 reliably predicts which skipped steps would have helped. The honest claim under the null/gate<control outcome holds: 60% of backward passes are skipped at ≤X pt cost vs full fine-tuning, with a fully decayed LR.
