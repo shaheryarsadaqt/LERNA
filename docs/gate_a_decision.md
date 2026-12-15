@@ -34,7 +34,9 @@
 ## Decision
 **Selected score: S1**
 
-S1 beats S2 in both seeds (|−0.057| > |−0.283|). S1 also beats or ties both reference predictors.
+S1 beats S2 in both seeds (pooled ρ: −0.057 > −0.283). S1 also beats or ties both reference predictors.
 
 ## Interpretation
-All correlations are negative — the predicted scores are inversely correlated with actual probe loss gains. This means neither S1 nor S2 reliably predicts which skipped steps would have helped. The honest claim under the null/gate<control outcome holds: 60% of backward passes are skipped at ≤X pt cost vs full fine-tuning, with a fully decayed LR.
+All correlations are negative — the predicted scores are inversely correlated with actual probe loss gains. This means neither S1 nor S2 reliably predicts which skipped steps would have helped. The honest claim under the null/gate<control outcome holds: 60% of backward passes are skipped at a cost of 0.49 pt vs full fine-tuning on QNLI (Stage 2, 24 seeds: 92.65% vs 93.13%), with a fully decayed LR.
+
+_Edited on 15 December 2026: the cost above was a placeholder (≤X pt) and is now the measured Stage 2 result from `results/final_consolidated_report.json`, and the pooled comparison above no longer has absolute-value bars, which were a mistake. The Stage 0 numbers and the decision are unchanged._
