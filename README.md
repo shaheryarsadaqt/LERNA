@@ -11,7 +11,7 @@ Master's thesis research at Harbin Institute of Technology, Shenzhen, on whether
 Every scheduled batch gets a forward pass. After it, a controller decides whether the batch also gets a backward pass:
 
 ```mermaid
-flowchart LR
+flowchart TD
     B["Mini-batch"] --> F["Forward pass<br/>(every batch)"]
     F --> C{"Controller<br/>skip budget, phase quotas,<br/>batch score"}
     C -- keep --> K["Backward pass<br/>+ AdamW step"]
